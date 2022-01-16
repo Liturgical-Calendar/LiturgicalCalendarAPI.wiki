@@ -6,7 +6,21 @@ _(See [usage.php#calSubscription](https://litcal.johnromanodorazio.com/usage.php
 You can only *add a calendar by URL* using Google Calendar on a computer, I don't believe it is possible from smartphone / Android devices. At the bottom left corner of the screen, next to **`Other calendars`**, click on the **`+`** to add a new calendar and choose **`From URL`**. Paste in the URL of the endpoint with the desired parameters, (make sure you use **`ICS`** as value of the *`returntype`* parameter). And remember, if you omit the *`year`* parameter, it will use the current year. This should mean that as Google Calendar continues to poll the calendar URL (supposedly every 8 hours), on the turn of a new year new events should be created automatically for the new year. Once the calendar has been added from a computer, it should become available for the same gmail account on the Google Calendar app on a smartphone.
 
 ### **CALENDAR APPS ON AN ANDROID DEVICE**
-After you have *added a calendar by URL* in your Google Calendar on a Desktop Computer, you should then find that calendar synchronized with your Google account, so the calendar should become available to any Android Calendar apps that have access to your Google account to synchronize calendars.
+If you have not yet added the calendar subscription from the desktop version of Google Calendar, please do so now (see [Google Calendar](#google-calendar-on-a-desktop-computer)).
+
+Open the Google Calendar app.
+
+Go to _**Settings**_, then under the account which you used for the Desktop version, click on the Calendar subscription name.
+
+Make sure _**Synchronization**_ is turned on.
+
+Once subscribed, your calendar will be populated with the events from the Liturgical Calendar.
+
+Google Calendar will poll the calendar URL every 8 hours.
+
+Since you have made a subscription, any updates in the Liturgical Calendar API will be propagated to your subscription.
+
+You will only see events for the current year. On the first day of a new year however, new events will be created automatically for the new year.
 
 ### **IPHONE**
 Go to **`Phone Settings`** -> **`Accounts`** -> **`Add account`** -> **`Other`** -> **`Add Calendar`**, and paste in the endpoint URL with the desired parameters, (make sure you use **`ICS`** as value of the *`returntype`* parameter). And remember, if you omit the *`year`* parameter, it will use the current year. This should mean that as the iPhone Calendar continues to poll the calendar URL, on the turn of a new year new events should be created automatically for the new year.
