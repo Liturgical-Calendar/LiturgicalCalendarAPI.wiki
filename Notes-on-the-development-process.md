@@ -1,0 +1,3 @@
+We should document how to handle updating schemas for tests, when new properties are introduced either for the `Request` or the `Response` in the API.
+
+For example, we have recently introduced a new `LitCalSetting` which can be used in the `Request`: `CalendarType`. We also introduced a couple new properties in the `Response` such as `isVigilFor` and `liturgicalSeason`. I updated the `LitCal.json` schema to account for these. However, even after pulling the changes to the `api/dev` branch on the server, tests are still failing. Probably because tests are run against the stable branch (`api/v3`)? We probably need to be able to choose which version of the API to run tests against from the test interface...
