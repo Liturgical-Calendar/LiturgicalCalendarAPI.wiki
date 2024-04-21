@@ -1,9 +1,12 @@
 # Frontend
-The Unit Test frontend can be found at https://litcal-tests.johnromanodorazio.com. This interface has a repository of it's own, the source code is at https://github.com/Liturgical-Calendar/UnitTestInterface .
+The Unit Test frontend can be found at https://litcal-tests.johnromanodorazio.com. This interface has a repository of it's own, the source code is at [Liturgical-Calendar/UnitTestInterface](https://github.com/Liturgical-Calendar/UnitTestInterface).
 
-It gathers information about current available Unit Tests via the `LitCalTestsIndex.php` [endpoint](https://litcal.johnromanodorazio.com/api/dev/LitCalTestsIndex.php), which is curated in the `LiturgicalCalendarAPI` repository alongside the API itself.
+The frontend will automatically pick up on unit tests that are created in the LiturgicalCalendar API backend, through the discovery endpoint https://litcal.johnromanodorazio.com/api/${version}/LitCalTestsIndex.php . Here `${version}` can have a value of `dev` for the latest cutting edge updates to the LitCal API, or a fixed version such as `v3` for the latest stable api endpoint. The `LitCalTestsIndex.php` [endpoint](https://litcal.johnromanodorazio.com/api/dev/LitCalTestsIndex.php) is curated in the [Liturgical-Calendar/LiturgicalCalendarAPI](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) repository.
 
-It communicates with the Unit Test backend via websocket, sending requests for tests to be run, gathering the results and updating the UI based on those results.
+It communicates with the Unit Test backend via websockets, sending requests for tests to be run, gathering the results and updating the UI based on those results.
+
+## Discovery endpoint
+The `LitCalTestsIndex.php` [discovery endpoint](https://litcal.johnromanodorazio.com/api/dev/LitCalTestsIndex.php) will pick up all Unit Tests defined in the `tests` folder within the `Liturgical-Calendar/LiturgicalCalendarAPI` repository (https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/tree/development/tests) and serve a response in JSON format that is readable by the fronted.
 
 # Backend
 The Unit Test backend is a websocket server listening at https://litcal-test.johnromanodorazio.com.
