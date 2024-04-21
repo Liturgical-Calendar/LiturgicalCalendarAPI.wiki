@@ -38,3 +38,5 @@ WantedBy=multi-user.target
 The websocket server `LitCalTestServer.php` depends on the `LitCalHealth` class which is also curated in the `LiturgicalCalendarAPI` repository ([LitCalHealth.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/LitCalHealth.php))
 
 The `LitCalHealth` class can run single unit tests requested by the frontend, as it has knowledge of the available tests in the same way that the `LitCalTestsIndex.php` [endpoint](https://litcal.johnromanodorazio.com/api/dev/LitCalTestsIndex.php) gathers the same information for the frontend.
+
+The `LitCalHealth` class can be considered the orchestrator, assisting the backend end websocket server in running specific tests requested by the frontend and formulating a response with the test results in JSON format.
