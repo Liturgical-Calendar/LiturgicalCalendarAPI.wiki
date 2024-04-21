@@ -14,7 +14,6 @@ The Unit Test backend is a websocket server listening at https://litcal-test.joh
 ## Websocket server
 The backend websocket server is created in the PHP script [LitCalTestServer.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/LitCalTestServer.php) which is also curated in the `LiturgicalCalendarAPI` repository alongside the API itself.
 
-## System service
 The PHP websocket server is run as a system service defined in `/etc/systemd/system/litcal-tests.service` as follows:
 ```
 [Unit]
