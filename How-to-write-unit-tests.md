@@ -1,4 +1,4 @@
-## Unit Tests follow PHPUnit conventions
+## PHPUnit conventions
 
 Following the [PHPUnit](https://github.com/sebastianbergmann/phpunit) convention, unit tests must end in `*Test.php`. So in order to write a new unit test, you must make a pull request for a new file in the `tests` folder, in the LitCal API repo, following this naming convention. You can see the examples already present for an idea.
 
