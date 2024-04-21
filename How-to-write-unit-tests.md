@@ -1,14 +1,4 @@
-## How the LitCal project handles Unit Tests
-
-The unit test frontend can be found at https://litcal-tests.johnromanodorazio.com/ .
-
-The source code for the frontend is at https://github.com/Liturgical-Calendar/UnitTestInterface .
-
-The frontend will automatically pick up on unit tests that are created in the LitCal API backend, through the discovery endpoint https://litcal.johnromanodorazio.com/api/${version}/LitCalTestsIndex.php . Here `${version}` can have a value of `dev` for the latest cutting edge updates to the LitCal API, or a fixed version such as `v3` for the latest stable api endpoint.
-
-The discovery endpoint is a part of the LitCal API repository: https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/LitCalTestsIndex.php .
-
-The discovery endpoint will pick up all Unit Tests defined in the `tests` folder: https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/tree/development/tests 
+## Unit Tests follow PHPUnit conventions
 
 Following the [PHPUnit](https://github.com/sebastianbergmann/phpunit) convention, unit tests must end in `*Test.php`. So in order to write a new unit test, you must make a pull request for a new file in the `tests` folder, in the LitCal API repo, following this naming convention. You can see the examples already present for an idea.
 
