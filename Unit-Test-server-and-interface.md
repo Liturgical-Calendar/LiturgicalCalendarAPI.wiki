@@ -33,7 +33,7 @@ ExecStart=/usr/bin/env php8.1 /**********/api/dev/LitCalTestServer.php
 [Install]
 WantedBy=multi-user.target
 ```
-
+_Note: cannot update to `php8.2` or `php8.3` until [ratchetphp/Ratchet issue #1003](https://github.com/ratchetphp/Ratchet/issues/1003) is fixed..._
 ## LitCalHealth class
 The websocket server `LitCalTestServer.php` depends on the `LitCalHealth` class which is also curated in the `LiturgicalCalendarAPI` repository ([LitCalHealth.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/LitCalHealth.php))
 
