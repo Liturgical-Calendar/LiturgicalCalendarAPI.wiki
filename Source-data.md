@@ -10,6 +10,7 @@ The source of all local calendars is the **Universal Roman Calendar**. Therefore
    a) The **dates and liturgical data** (Grade, Color etc.) for all mobile festivities are defined within the API itself, as they mostly depend on the calculation of the date of Easter. Also the dates and liturgical data for Feasts and Solemnities of the Lord, basically anything that is from the **Proprium de Tempore** rather than from the **Sanctorale**, is defined within the API itself.
 
       * The **display names** in Latin for liturgical events from the **Proprium de Tempore** are defined in the `data/propriumdetempore/la.json` resource.
+      * All other translation files within the same folder follow the pattern `{LOCALE}.json` where `LOCALE` is the **ISO 639-2 Alpha-2** language code for the translation; these files are handled by the above mentioned [Weblate translation server](https://translate.johnromanodorazio.com/projects/liturgical-calendar/).
 
    b) The liturgical data for the **Sanctorale** from the various Latin editions of the Roman Missal can be found in the folders `data/propriumdesanctis_{YEAR}`, where `YEAR` is the year in which a Latin edition of the Roman Missal was published. The principal source with data defining each liturgical event (such as Date, Grade, Proper / Common, liturgical color, etc.) is a file in **JSON** format of the same name within the folder, i.e. `data/propriumdesanctis_{YEAR}/propriumdesanctis_{YEAR}.json`.
 
