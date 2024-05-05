@@ -9,9 +9,9 @@ The source of all local calendars is the **Universal Roman Calendar**. Therefore
 
    a) The **dates and liturgical data** (Grade, Color etc.) for all mobile festivities are defined within the API itself, as they mostly depend on the calculation of the date of Easter. Also the dates and liturgical data for Feasts and Solemnities of the Lord, basically anything that is from the **Proprium de Tempore** rather than from the **Sanctorale**, is defined within the API itself.
 
-   b) The **display names** in Latin for liturgical events from the **Proprium de Tempore** are defined in the `data/propriumdetempore/la.json` resource.
+      * The **display names** in Latin for liturgical events from the **Proprium de Tempore** are defined in the `data/propriumdetempore/la.json` resource.
 
-   c) The liturgical data for the **Sanctorale** from the various Latin editions of the Roman Missal can be found in the folders `data/propriumdesanctis_{YEAR}`, where `YEAR` is the year in which a Latin edition of the Roman Missal was published. The principal source with data defining each liturgical event (such as Date, Grade, Proper / Common, liturgical color, etc.) is a file in **JSON** format of the same name within the folder, i.e. `data/propriumdesanctis_{YEAR}/propriumdesanctis_{YEAR}.json`.
+   b) The liturgical data for the **Sanctorale** from the various Latin editions of the Roman Missal can be found in the folders `data/propriumdesanctis_{YEAR}`, where `YEAR` is the year in which a Latin edition of the Roman Missal was published. The principal source with data defining each liturgical event (such as Date, Grade, Proper / Common, liturgical color, etc.) is a file in **JSON** format of the same name within the folder, i.e. `data/propriumdesanctis_{YEAR}/propriumdesanctis_{YEAR}.json`.
 
       * The `data/propriumdesanctis_{YEAR}/propriumdesanctis_{YEAR}.json` file does not contain the **display name** of the liturgical event, but only a **key** that uniquely identifies the liturgical event. A folder structure was chosen so as to allow translation of the same data to reside within the same folder, under a subfolder `/i18n`.
 
