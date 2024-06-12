@@ -15,7 +15,7 @@ Welcome to the LiturgicalCalendarAPI wiki!
 
 A sample request to the endpoint could look like this:
 
-https://litcal.johnromanodorazio.com/api/v3/LitCalEngine.php?year=2020&epiphany=SUNDAY_JAN2_JAN8&ascension=SUNDAY&corpuschristi=SUNDAY&returntype=JSON&locale=EN
+https://litcal.johnromanodorazio.com/api/dev/?year=2020&epiphany=SUNDAY_JAN2_JAN8&ascension=SUNDAY&corpuschristi=SUNDAY&returntype=JSON&locale=EN
 
 If no parameters are given, the default values indicated above will be used.
 
