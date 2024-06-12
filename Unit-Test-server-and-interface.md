@@ -6,7 +6,7 @@ The frontend will automatically pick up on unit tests that are created in the Li
 It communicates with the Unit Test backend via websockets, sending requests for tests to be run, gathering the results and updating the UI based on those results.
 
 ## Discovery endpoint
-The `/tests/` [discovery endpoint](https://litcal.johnromanodorazio.com/api/dev/tests/) will pick up all Unit Tests defined in the `tests` folder within the `Liturgical-Calendar/LiturgicalCalendarAPI` repository (https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/tree/development/tests) and serve a response in JSON format that is readable by the fronted.
+The `/tests/` [discovery endpoint](https://litcal.johnromanodorazio.com/api/dev/tests/) will pick up all Unit Tests defined in the `tests` folder within the `Liturgical-Calendar/LiturgicalCalendarAPI` repository (https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/tree/development/tests) and serve a response in JSON format that is readable by the frontend. This endpoint uses the `LitCal\TestsIndex` class to gather information about the available tests.
 
 # Backend
 The Unit Test backend is a websocket server listening at https://litcal-test.johnromanodorazio.com.
@@ -35,8 +35,8 @@ WantedBy=multi-user.target
 ```
 _Note: cannot update to `php8.2` or `php8.3` until [ratchetphp/Ratchet issue #1003](https://github.com/ratchetphp/Ratchet/issues/1003) is fixed..._
 ## LitCalHealth class
-The websocket server `LitCalTestServer.php` depends on the `LitCalHealth` class which is also curated in the `LiturgicalCalendarAPI` repository ([LitCalHealth.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/LitCalHealth.php))
+The websocket server `LitCalTestServer.php` depends on the `LitCal\Health` class which is also curated in the `LiturgicalCalendarAPI` repository ([src\Health.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/src/Health.php))
 
-The `LitCalHealth` class can run single unit tests requested by the frontend, as it has knowledge of the available tests in the same way that the `LitCalTestsIndex.php` [endpoint](https://litcal.johnromanodorazio.com/api/dev/LitCalTestsIndex.php) gathers the same information for the frontend.
+The `LitCal\Health` class can run unit tests requested by the frontend through websocket messaging, as it has backend knowledge of the available tests in the same way that the `/tests/` [endpoint](https://litcal.johnromanodorazio.com/api/dev/src/TestsIndex.php) gathers the same information for the frontend.
 
-The `LitCalHealth` class can be considered the orchestrator, assisting the backend end websocket server in running specific tests requested by the frontend and formulating a response with the test results in JSON format.
+The `LitCal\Health` class can be considered the orchestrator, assisting the backend end websocket server in running specific tests requested by the frontend and formulating a response with the test results in JSON format.
