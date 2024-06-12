@@ -34,7 +34,7 @@ ExecStart=/usr/bin/env php8.1 /**********/api/dev/LitCalTestServer.php
 WantedBy=multi-user.target
 ```
 _Note: cannot update to `php8.2` or `php8.3` until [ratchetphp/Ratchet issue #1003](https://github.com/ratchetphp/Ratchet/issues/1003) is fixed..._
-## LitCalHealth class
+## LitCal\Health class
 The websocket server `LitCalTestServer.php` depends on the `LitCal\Health` class which is also curated in the `LiturgicalCalendarAPI` repository ([src\Health.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/src/Health.php))
 
 The `LitCal\Health` class can run unit tests requested by the frontend through websocket messaging, as it has backend knowledge of the available tests in the same way that the `/tests/` [endpoint](https://litcal.johnromanodorazio.com/api/dev/src/TestsIndex.php) gathers the same information for the frontend.
