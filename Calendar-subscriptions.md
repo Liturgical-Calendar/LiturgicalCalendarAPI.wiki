@@ -3,7 +3,7 @@
 _(See [usage.php#calSubscription](https://litcal.johnromanodorazio.com/usage.php#calSubscription "https://litcal.johnromanodorazio.com/usage.php#calSubscription").)_
 
 ### **GOOGLE CALENDAR ON A DESKTOP COMPUTER**
-Get the link for the desired calendar subscription from https://staging.johnromanodorazio.com/usage.php#calSubscription, and copy the link to the clipboard.
+Get the link for the desired calendar subscription from https://litcal-staging.johnromanodorazio.com/usage.php#calSubscription, and copy the link to the clipboard.
 
 Navigate to https://calendar.google.com on a desktop computer.
 
@@ -39,7 +39,7 @@ Since you have made a subscription, any updates in the Liturgical Calendar API w
 You will only see events for the current year. On the first day of a new year however, new events will be created automatically for the new year.
 
 ### **IPHONE**
-Get the link for the desired calendar subscription from https://staging.johnromanodorazio.com/usage.php#calSubscription, and copy the link to the clipboard.
+Get the link for the desired calendar subscription from https://litcal-staging.johnromanodorazio.com/usage.php#calSubscription, and copy the link to the clipboard.
 
 Go to _**Phone Settings**_ → _**Accounts**_ → _**Add account**_ → _**Other**_ → _**Add Calendar**_.
 
@@ -56,7 +56,7 @@ You will only see events for the current year. On the first day of a new year ho
 ### **MICROSOFT OUTLOOK**
 *(tested with Outlook 2013)*
 
-Get the link for the desired calendar subscription from https://staging.johnromanodorazio.com/usage.php#calSubscription, and copy the link to the clipboard.
+Get the link for the desired calendar subscription from https://litcal-staging.johnromanodorazio.com/usage.php#calSubscription, and copy the link to the clipboard.
 
 At the bottom of the screen, switch from _**Email view**_ to _**Calendar view**_.
 
