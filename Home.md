@@ -37,12 +37,12 @@ Two object keys are returned:
         "grade":6,
         "common":"",
         "date":"1609459200",
-        "displayGrade":"",
-        "eventIdx":44,
-        "liturgicalYear":"ANNUM B",
-        "hasVigilMass":true,
-        "hasVesperI":true,
-        "hasVesperII":true
+        "display_grade":"",
+        "event_idx":44,
+        "liturgical_year":"ANNUM B",
+        "has_vigil_mass":true,
+        "has_vesper_i":true,
+        "has_vesper_ii":true
       },
       {
         "event_key": "StsBasilGreg",
@@ -52,8 +52,8 @@ Two object keys are returned:
         "grade":3,
         "common":"Proper",
         "date":"1577923200",
-        "displayGrade":"",
-        "eventIdx":158
+        "display_grade":"",
+        "event_idx":158
       }
     }
     ```
