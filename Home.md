@@ -1,5 +1,15 @@
 Welcome to the LiturgicalCalendarAPI wiki!
 
+## Authentication & RBAC (Zitadel)
+
+The API uses [Zitadel](https://zitadel.com/) as an OIDC identity provider for authentication, role-based access control, and user management. See the following pages for details:
+
+- [[Zitadel RBAC Overview]] - Architecture, roles, protected routes, and key components
+- [[Zitadel Infrastructure Setup]] - Local development setup with Docker Compose
+- [[Zitadel Production Deployment]] - Step-by-step production deployment guide
+- [[Zitadel Production Security]] - Security configuration, rate limiting, HTTPS, cookies
+- [[Zitadel Implementation Status]] - What's complete and what's still outstanding
+
 ## Parameters that can be used in the request to the endpoint
 * ***`locale`***: can have a value of *`en`*, *`es`*, *`fr`*, *`de`*, *`it`*, *`la`*, or *`pt`* (*default*: ***`la`***). This will set the desired localization for the Calendar to *English*, *Spanish*, *French*, *German*, *Italian*, *Latin*, or *Portuguese* respectively. You can also request one of these locales using the `Accept-Language` header rather than the `locale` parameter. Example using `cURL` in `PHP`: `curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept-Language: it']);`.
 * ***`epiphany`***: can have a value of *`SUNDAY_JAN2_JAN8`* or *`JAN6`* (*default*: ***`JAN6`***). Indicates whether Epiphany should fall exactly on January 6th or instead on the Sunday between January 2nd and January 8th. Traditionally it falls on January 6th in the Vatican, but each regional Conference of Bishops can opt to celebrate on the Sunday.
