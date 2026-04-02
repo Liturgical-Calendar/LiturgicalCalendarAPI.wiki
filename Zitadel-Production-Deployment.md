@@ -294,7 +294,7 @@ RATE_LIMIT_STORAGE_PATH=/var/lib/litcal/rate_limits
 Apply the database migrations to the `litcal` database:
 
 ```bash
-for f in LiturgicalCalendarAPI/migrations/*.sql; do
+for f in migrations/*.sql; do
     docker compose exec -T db psql -U litcal -d litcal < "$f"
 done
 ```

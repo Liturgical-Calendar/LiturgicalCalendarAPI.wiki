@@ -5,11 +5,11 @@ This page covers how to set up the Zitadel infrastructure for local development.
 ## Prerequisites
 
 - Docker and Docker Compose
-- The monorepo workspace cloned at the root level (the `docker-compose.yml` lives in the workspace root, not inside `LiturgicalCalendarAPI`)
+- The `LiturgicalCalendarAPI` repository cloned (the `docker-compose.yml` and `infrastructure/` directory are in the repo root)
 
 ## Quick Start
 
-From the workspace root:
+From the `LiturgicalCalendarAPI` directory:
 
 ```bash
 docker compose up -d
@@ -116,7 +116,7 @@ docker compose exec db psql -U litcal -d litcal
 docker compose exec db psql -U litcal -d litcal -f /path/to/migration.sql
 ```
 
-Migration files are in `LiturgicalCalendarAPI/migrations/`:
+Migration files are in `migrations/`:
 
 | Migration                              | Purpose                                          |
 |----------------------------------------|--------------------------------------------------|
