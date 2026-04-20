@@ -64,6 +64,11 @@ This page tracks what has been implemented and what remains to be done for the Z
 - CORS origin validation
 - HttpOnly cookie support with SameSite attributes
 
+### API Key Middleware & Rate Limiting
+
+- `ApiKeyMiddleware` wired into Router middleware pipeline ([#515](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/515))
+- API key rate limiting enforcement ([#516](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/516))
+
 ### Infrastructure
 
 - Docker Compose setup (Zitadel, Login V2, PostgreSQL, Adminer)
@@ -75,12 +80,6 @@ This page tracks what has been implemented and what remains to be done for the Z
 ### API Backend
 
 These items have open GitHub issues:
-
-- **[#515 - Wire ApiKeyMiddleware into Router](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/515)**
-  `ApiKeyMiddleware` is fully implemented but never piped into the middleware pipeline in `Router::route()`. API keys are validated in code but no request actually passes through the middleware.
-
-- **[#516 - API key rate limiting enforcement](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/516)**
-  API keys store `rate_limit_per_hour` and `ApiKeyMiddleware::getRateLimit()` can retrieve it, but no middleware enforces the limit. Depends on #515.
 
 - **[#517 - Calendar-specific permission endpoints](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/517)**
   `CalendarPermissionRepository` and `PermissionRequestRepository` are implemented, but no API endpoints exist for users to request calendar-specific permissions or for admins to manage them.
