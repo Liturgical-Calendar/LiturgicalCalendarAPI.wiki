@@ -4,9 +4,9 @@
 
 Read-only endpoints (`/calendar`, `/calendars`, `/events`, `/easter`, `/schemas`) are publicly
 accessible without authentication. Write endpoints (`PUT`/`PATCH`/`DELETE` on `/data`, `/tests`,
-`/temporale`) require authentication via an OIDC token or API key. See the
-[OpenAPI documentation](https://litcal.johnromanodorazio.com/dist/) for full details on
-authentication, or the [[Zitadel RBAC Overview]] for the underlying architecture.
+`/temporale`) require authentication via an OIDC token or API key. See [[API keys]] for how to
+register as a developer and obtain a key, or the
+[OpenAPI documentation](https://litcal.johnromanodorazio.com/dist/) for full endpoint details.
 
 ## Routes
 

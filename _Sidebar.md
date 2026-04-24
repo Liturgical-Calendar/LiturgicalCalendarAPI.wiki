@@ -13,6 +13,7 @@
 **For Developers**
 
 - [[API Reference]]
+- [[API keys]]
 - [[Examples]]
 - [OpenAPI Docs](https://litcal.johnromanodorazio.com/dist/)
 

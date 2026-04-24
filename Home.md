@@ -23,6 +23,7 @@ Display liturgical calendar data on your website using the official component li
 Integrate the Liturgical Calendar API into your applications.
 
 - [[API Reference]] — Routes, request parameters, and response structure
+- [[API keys]] — Register as a developer, create an application, and generate API keys
 - [[Examples]] — Standalone code examples for PHP, JavaScript, and FullCalendar
 - [OpenAPI documentation](https://litcal.johnromanodorazio.com/dist/) — Interactive Swagger docs
 
