@@ -117,3 +117,7 @@ This page tracks what has been implemented and what remains to be done for the Z
   The OpenFGA client, middleware, and permission endpoints are implemented. Remaining work involves
   completing the integration and ensuring full coverage of authorization checks across all protected
   routes.
+
+---
+
+**Authentication & RBAC**: ← [[Zitadel Production Security]] | [[Home]]

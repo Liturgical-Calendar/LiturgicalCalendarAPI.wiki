@@ -192,3 +192,7 @@ docker compose exec db psql -U postgres -c '\l'
 ```
 
 You should see both `zitadel` and `litcal` databases listed.
+
+---
+
+**Authentication & RBAC**: ← [[Zitadel RBAC Overview]] | [[Home]] | [[Zitadel Production Deployment]] →

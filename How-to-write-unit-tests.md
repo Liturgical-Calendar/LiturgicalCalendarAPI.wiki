@@ -374,3 +374,7 @@ Tests run automatically via GitHub Actions (`.github/workflows/phpunit.yml`) on 
    ```bash
    composer test
    ```
+
+---
+
+**Testing**: [[Liturgical event tests]] Next → | [[Home]]

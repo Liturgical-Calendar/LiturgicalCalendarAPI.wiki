@@ -62,3 +62,7 @@ From the Developer Dashboard you can:
 - **List** all keys for an application
 - **Revoke** a key (permanently deactivates it)
 - **Rotate** a key (revokes the old key and generates a new one with the same settings)
+
+---
+
+**For Developers**: ← [[API Reference]] | [[Home]] | [[Examples]] →

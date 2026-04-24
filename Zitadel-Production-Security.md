@@ -192,3 +192,7 @@ Authentication events are logged to:
 3. If an account may be compromised, rotate the `ADMIN_PASSWORD_HASH`
 4. Rotate `JWT_SECRET` to invalidate all existing tokens
 5. Review and potentially increase rate limit thresholds
+
+---
+
+**Authentication & RBAC**: ← [[Zitadel Production Deployment]] | [[Home]] | [[Zitadel Implementation Status]] →

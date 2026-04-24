@@ -60,3 +60,7 @@ API, including calendar subscription URLs and request parameter configuration.
 
 OpenAPI / Swagger documentation is available at
 <https://litcal.johnromanodorazio.com/dist/>.
+
+---
+
+**For Developers**: ← [[API keys]] | [[Home]]

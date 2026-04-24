@@ -50,3 +50,7 @@ serves as the orchestrator for test execution:
 The `Health` class has backend knowledge of the available tests (via `TestsMap` in `src/Test/TestsMap.php`)
 and uses `LitTestRunner` (`src/Test/LitTestRunner.php`) to execute individual test definitions against
 the API's calendar output.
+
+---
+
+**Testing**: ← [[Liturgical event tests]] | [[Home]]

@@ -145,3 +145,7 @@ See [[Unit Test server and interface]] for details.
   Docker Compose stack details and troubleshooting
 - [[Source data]] — how the liturgical calendar source data is organized
 - [[Translating]] — contributing translations via Weblate
+
+---
+
+**For Contributors**: [[Source data]] Next → | [[Home]]

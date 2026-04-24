@@ -154,3 +154,7 @@ All tables use UUID primary keys via PostgreSQL's `pgcrypto` extension.
 ## Implementation Status
 
 See the [Implementation Status](Zitadel-Implementation-Status) page for details on what is complete and what remains to be done.
+
+---
+
+**Authentication & RBAC**: [[Zitadel Infrastructure Setup]] Next → | [[Home]]

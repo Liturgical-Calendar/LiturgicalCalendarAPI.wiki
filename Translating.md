@@ -14,3 +14,6 @@ We use `gettext` for PHP translation strings, and `i18next` for javascript trans
 <img src="https://translate.johnromanodorazio.com/widgets/liturgical-calendar/-/open-graph.png" alt="Translation status" />
 </a>
 
+---
+
+**For Contributors**: ← [[Source data]] | [[Home]]

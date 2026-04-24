@@ -83,3 +83,7 @@ menu item).
 
 Outlook Calendar supports a minimal amount of HTML in the event description, so the event descriptions
 for the Liturgical Calendar are a little bit more "beautified" for Outlook.
+
+---
+
+**For Users** | [[Home]]

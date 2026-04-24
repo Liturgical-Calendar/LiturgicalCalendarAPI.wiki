@@ -107,3 +107,7 @@ The permission system has two layers:
 This means having the `calendar_editor` role alone is not sufficient — you must also have editor
 permission for the specific calendar you want to modify. This ensures that each calendar is maintained
 only by authorized individuals with the relevant liturgical expertise.
+
+---
+
+**For Liturgists** | [[Home]]

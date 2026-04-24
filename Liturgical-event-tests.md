@@ -248,3 +248,7 @@ Liturgical event tests are most valuable for verifying:
 
 4. The test will be automatically picked up by the `/tests/` discovery endpoint and appear in the
    [Unit Test interface](https://github.com/Liturgical-Calendar/UnitTestInterface)
+
+---
+
+**Testing**: ← [[How to write unit tests]] | [[Home]] | [[Unit Test server and interface]] →

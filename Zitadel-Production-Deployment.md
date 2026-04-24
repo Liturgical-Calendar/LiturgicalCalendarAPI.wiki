@@ -358,3 +358,7 @@ Set up a cron job for daily backups:
 0 2 * * * docker compose -f /path/to/docker-compose.yml exec -T db pg_dump -U postgres zitadel | gzip > /backups/zitadel_$(date +\%Y\%m\%d).sql.gz
 0 2 * * * docker compose -f /path/to/docker-compose.yml exec -T db pg_dump -U litcal litcal | gzip > /backups/litcal_$(date +\%Y\%m\%d).sql.gz
 ```
+
+---
+
+**Authentication & RBAC**: ← [[Zitadel Infrastructure Setup]] | [[Home]] | [[Zitadel Production Security]] →

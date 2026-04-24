@@ -186,3 +186,7 @@ When a diocesan calendar is requested, the metadata also includes a `diocese_nam
 An array of strings describing the significant operations performed during calendar generation, such as
 event suppressions, date movements, rank reductions, and decree applications. Useful for understanding
 how or why the calculations were done.
+
+---
+
+**For Developers**: [[API keys]] Next → | [[Home]]
