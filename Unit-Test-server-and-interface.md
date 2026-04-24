@@ -1,42 +1,52 @@
-# Frontend
-The Unit Test frontend can be found at https://litcal-tests.johnromanodorazio.com. This interface has a repository of it's own, the source code is at [Liturgical-Calendar/UnitTestInterface](https://github.com/Liturgical-Calendar/UnitTestInterface).
+# Unit Test server and interface
 
-The frontend will automatically pick up on unit tests that are created in the LiturgicalCalendar API backend, through the discovery endpoint [https://litcal.johnromanodorazio.com/api/${version}/tests/](https://litcal.johnromanodorazio.com/api/dev/tests/) . Here `${version}` can have a value of `dev` for the latest cutting edge updates to the LitCal API, or a fixed version such as `v4` (not yet released) for the latest stable api endpoint. The `LitCalTestsIndex.php` [endpoint](https://litcal.johnromanodorazio.com/api/dev/tests/) is curated in the [Liturgical-Calendar/LiturgicalCalendarAPI](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) repository.
+## Frontend
 
-It communicates with the Unit Test backend via websockets, sending requests for tests to be run, gathering the results and updating the UI based on those results.
+The Unit Test frontend can be found at <https://litcal-tests.johnromanodorazio.com>. This interface has
+its own repository:
+[Liturgical-Calendar/UnitTestInterface](https://github.com/Liturgical-Calendar/UnitTestInterface).
 
-## Discovery endpoint
-The `/tests/` [discovery endpoint](https://litcal.johnromanodorazio.com/api/dev/tests/) will pick up all Unit Tests defined in the `tests` folder within the `Liturgical-Calendar/LiturgicalCalendarAPI` repository (https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/tree/development/tests) and serve a response in JSON format that is readable by the frontend. This endpoint uses the `LitCal\TestsIndex` class to gather information about the available tests.
+The frontend discovers available tests through the API's `/tests` endpoint, which returns the
+[[liturgical event test|Liturgical event tests]] definitions in JSON format. It communicates with the
+WebSocket backend to execute tests, gather results, and update the UI accordingly.
 
-# Backend
-The Unit Test backend is a websocket server listening at https://litcal-test.johnromanodorazio.com.
+### Discovery endpoint
 
-## Websocket server
-The backend websocket server is created in the PHP script [LitCalTestServer.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/LitCalTestServer.php) which is also curated in the `LiturgicalCalendarAPI` repository alongside the API itself.
+The `/tests` endpoint reads all test definitions from the `jsondata/tests/` folder in the
+[LiturgicalCalendarAPI](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI) repository and
+serves them as a JSON response. This endpoint is handled by the `TestsHandler` class
+(`src/Handlers/TestsHandler.php`). It supports GET (list/read), POST (create), PUT/PATCH (update),
+and DELETE operations on test definitions.
 
-The PHP websocket server is run as a system service defined in `/etc/systemd/system/litcal-tests.service` as follows:
+## Backend
+
+The Unit Test backend is a WebSocket server that executes tests on demand.
+
+### WebSocket server
+
+The WebSocket server entry point is
+[`public/LitCalTestServer.php`](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/public/LitCalTestServer.php),
+which uses the [Ratchet](https://github.com/ratchetphp/Ratchet) WebSocket framework (via the
+`plesk/ratchetphp` package) along with React PHP for asynchronous operations.
+
+The server can be started and stopped using Composer scripts:
+
+```bash
+composer ws:start    # Start the WebSocket server (saves PID to ws-server.pid)
+composer ws:stop     # Stop the WebSocket server (graceful SIGTERM, then SIGKILL)
 ```
-[Unit]
-Description=LitCal Unit tests service
-After=network.target
-StartLimitIntervalSec=0
 
-[Service]
-Type=simple
-User=**********
-Group=*********
-WorkingDirectory=/**********/api/dev/
-Restart=always
-RestartSec=1
-ExecStart=/usr/bin/env php8.1 /**********/api/dev/LitCalTestServer.php
+### Health class
 
-[Install]
-WantedBy=multi-user.target
-```
-_Note: cannot update to `php8.2` or `php8.3` until [ratchetphp/Ratchet issue #1003](https://github.com/ratchetphp/Ratchet/issues/1003) is fixed..._
-## LitCal\Health class
-The websocket server `LitCalTestServer.php` depends on the `LitCal\Health` class which is also curated in the `LiturgicalCalendarAPI` repository ([src\Health.php](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/src/Health.php))
+The WebSocket server depends on the `Health` class (`src/Health.php`) in the
+`LiturgicalCalendar\Api` namespace. This class implements Ratchet's `MessageComponentInterface` and
+serves as the orchestrator for test execution:
 
-The `LitCal\Health` class can run unit tests requested by the frontend through websocket messaging, as it has backend knowledge of the available tests in the same way that the `/tests/` [endpoint](https://litcal.johnromanodorazio.com/api/dev/src/TestsIndex.php) gathers the same information for the frontend.
+- Manages connected WebSocket clients
+- Receives test execution requests from the frontend
+- Runs validation actions including JSON schema validation, calendar validation, and source data checks
+- Formulates responses with test results in JSON format and sends them back to the frontend
 
-The `LitCal\Health` class can be considered the orchestrator, assisting the backend end websocket server in running specific tests requested by the frontend and formulating a response with the test results in JSON format.
+The `Health` class has backend knowledge of the available tests (via `TestsMap` in `src/Test/TestsMap.php`)
+and uses `LitTestRunner` (`src/Test/LitTestRunner.php`) to execute individual test definitions against
+the API's calendar output.

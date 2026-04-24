@@ -10,126 +10,184 @@ The API uses [Zitadel](https://zitadel.com/) as an OIDC identity provider for au
 - [[Zitadel Production Security]] - Security configuration, rate limiting, HTTPS, cookies
 - [[Zitadel Implementation Status]] - What's complete and what's still outstanding
 
-## Parameters that can be used in the request to the endpoint
-* ***`locale`***: can have a value of *`en`*, *`es`*, *`fr`*, *`de`*, *`it`*, *`la`*, or *`pt`* (*default*: ***`la`***). This will set the desired localization for the Calendar to *English*, *Spanish*, *French*, *German*, *Italian*, *Latin*, or *Portuguese* respectively. You can also request one of these locales using the `Accept-Language` header rather than the `locale` parameter. Example using `cURL` in `PHP`: `curl_setopt($ch, CURLOPT_HTTPHEADER, ['Accept-Language: it']);`.
-* ***`epiphany`***: can have a value of *`SUNDAY_JAN2_JAN8`* or *`JAN6`* (*default*: ***`JAN6`***). Indicates whether Epiphany should fall exactly on January 6th or instead on the Sunday between January 2nd and January 8th. Traditionally it falls on January 6th in the Vatican, but each regional Conference of Bishops can opt to celebrate on the Sunday.
-* ***`ascension`***: can have a value of *`THURSDAY`* or *`SUNDAY`* (*default*: ***`SUNDAY`***). Indicates whether the feast of the Ascension should fall on a Thursday or on a Sunday. Traditionally in the Vatican it falls on a Thursday, but for pastoral reasons each regional Conference of Bishops can opt to celebrate on Sunday.
-* ***`corpus_christi`***: can have a value of *`THURSDAY`* or *`SUNDAY`* (*default*: ***`SUNDAY`***). Indicates whether the feast of Corpus Christi should fall on a Thursday or on a Sunday. Traditionally in the Vatican it falls on a Thursday, but for pastoral reasons each regional Conference of Bishops can opt to celebrate on Sunday.
-* ***`national_calendar`***: supported values as of v2.8 are *`VATICAN`*, *`ITALY`*, and *`USA`*. This will take precedence over the previous parameters. For example, a value of `ITALY` will automatically set `locale` to `IT`, `epiphany` to `JAN6`, `ascension` to `SUNDAY` and `corpuschristi` to `SUNDAY`, and it will add to / modify the calendar with those celebrations that are proper to the Italian Missal. Similarly a value of `USA` will automatically set `locale` to `EN`, `epiphany` to `SUNDAY_JAN2_JAN8`, `ascension` to `SUNDAY` and `corpuschristi` to `SUNDAY`, and will add to / modify the calendar with the celebrations that are proper to the English USA Missal. A value of `VATICAN` will set `locale` to `LA`, `epiphany` to `JAN6`, `ascension` to `THURSDAY` and `corpuschristi` to `THURSDAY` (even though these last two might change from to year within the Vatican).
-* ***`diocesan_calendar`***: only supported value as of v2.8 is *`DIOCESIDIROMA`*, (a value of `DIOCESILAZIO` is equivalent to `DIOCESIDIROMA` as of v2.8). This will take precedence over the previous parameters. For example, a value of `DIOCESIDIROMA` will automatically set `nationalcalendar` to `ITALY`, and will add to / modify the calendar with those celebrations that are proper to the Diocese of Rome, based on the calendar for Italy.
-* ***`year`***: can have a value starting from *`1970`* and a maximum value of *`9999`* (*default*: ***current year***). For the time being, this endpoint only calculates the Liturgical Calendar that follows the reform of the Second Vatican Council, starting from the publishing of the *Editio Typica* of the Roman Missal in 1970. Perhaps in future updates information from the calendar preceding the Second Vatican Council will be added, in order to have a greater historical range from the endpoint.
-* ***`return_type`***: can have a value of *`JSON`*, *`XML`*, or *`ICS`* (*default*: ***`JSON`***). Indicates the format of the data that will be returned by the endpoint. **N.B.** the desired data type should also be detected from the `Accept` header set by the requesting client, if not indicated by means of the `return_type` parameter; in this case, possible values are `application/json`, `application/xml`, and `text/calendar`. Using the `Accept` header is the preferred method.
-* ***`year_type`***: can have a value of *`CIVIL`* or *`LITURGICAL`* (*default*: ***`LITURGICAL`***). The liturgical calendar begins with the first Sunday of Advent and ends with Saturday of the 34th week of Ordinary Time. The civil calendar instead will give results from January 1st to December 31st.
+## API routes
 
-**N.B.** The parameter names are expected to be in lowercase characters. The parameter values are expected to be in uppercase characters.
+The API uses path-based routing. The primary endpoint for generating a liturgical calendar is `/calendar`,
+with optional path segments for calendar type, calendar ID, and year:
 
-A sample request to the endpoint could look like this:
+- `/calendar` — General Roman Calendar for the current year
+- `/calendar/{year}` — General Roman Calendar for a specific year
+- `/calendar/nation/{calendar_id}` — National calendar for the current year
+- `/calendar/nation/{calendar_id}/{year}` — National calendar for a specific year
+- `/calendar/diocese/{calendar_id}` — Diocesan calendar for the current year
+- `/calendar/diocese/{calendar_id}/{year}` — Diocesan calendar for a specific year
 
-https://litcal.johnromanodorazio.com/api/dev/?year=2020&epiphany=SUNDAY_JAN2_JAN8&ascension=SUNDAY&corpus_christi=SUNDAY&return_type=JSON&locale=en
+Additional endpoints include:
 
-If no parameters are given, the default values indicated above will be used.
+- `/calendars` — Discovery endpoint: lists all available calendars, supported locales, and request parameters
+- `/events` — Returns the full catalog of possible liturgical events
+- `/easter` — Easter date calculations
+- `/data` — Calendar definition source data (national, diocesan, wider region)
+- `/missals` — Roman Missal metadata
+- `/decrees` — Dicastery decree information
+- `/schemas` — JSON schema definitions
+- `/tests` — Liturgical event test definitions
 
-Both **POST** and **GET** requests can be made. In the case of **POST** requests, the request body can have a content type that is either JSON encoded (`application/json` or FORM encoded (`application/x-www-form-urlencoded`). FORM encoding is the default for jQuery AJAX requests and for cURL requests, in any case a JSON encoded request body will also work if you set the request **Content-Type** header to `application/json`.
+The calendar endpoints support both **GET** and **POST** requests. For POST requests, the body can be
+JSON encoded (`application/json`), YAML encoded (`application/yaml`), or form encoded
+(`application/x-www-form-urlencoded`).
 
-_(See the Open API documentation [here](https://litcal.johnromanodorazio.com/dist/ "https://litcal.johnromanodorazio.com/dist/").)_
+For full details, see the
+[OpenAPI documentation](https://litcal.johnromanodorazio.com/dist/ "OpenAPI documentation").
 
-## Structure of the data returned by requests to the endpoint
-For simplicity we will only take into consideration the structure of a response with JSON data.
-Two object keys are returned:
-1. **`litcal`**: is an array of object that represent the liturgical events generated for the calendar requested. Example value of the `litcal` key (limited to two of the generated events):
-    ```javascript
-    "litcal": [
-      {
-        "event_key": "MotherGod",
-        "name":"SOLLEMNITAS SANCT\u00c6 DEI GENITRICIS MARI\u00c6",
-        "color":"white",
-        "type":"fixed",
-        "grade":6,
-        "common":"",
-        "date":"1609459200",
-        "display_grade":"",
-        "event_idx":44,
-        "liturgical_year":"ANNUM B",
-        "has_vigil_mass":true,
-        "has_vesper_i":true,
-        "has_vesper_ii":true
-      },
-      {
-        "event_key": "StsBasilGreg",
-        "name":"Sancti Basilii Magni et Gregorii Nazianzeni, episcoporum et Ecclesiae doctorum",
-        "color":"white",
-        "type":"fixed",
-        "grade":3,
-        "common":"Proper",
-        "date":"1577923200",
-        "display_grade":"",
-        "event_idx":158
-      }
-    }
-    ```
-    Each of the events generated is represented as an object whose key => value pairs give the necessary information about the liturgical event:
-    * `name`   : A localized string with the full name of the liturgical event ready for display
-    * `color`  : The liturgical color associated with this liturgical event. Some events might have multiple possible liturgical colors, for examples memorials of saints where there is a choice between Commons. In these cases, the multiple possible colors are separated by a pipe character `|` in the same order as the relative possible Commons indicated in the `common` property. The color value is always in English, so that it can be used as is for generation of CSS styling rules especially if used as inline styles. Localization of these values is up to the requesting application which is in charge of creating the display, for example a value of `red|white` can be split on the pipe character and these values used for CSS styling, and a string could be created in Latin for display purposes: `'ruber vel album'`
-    * `type`   : The type of celebration, whether *fixed* or *mobile* (*fixed* celebrations have the same date every year, *mobile* celebrations are calculated either based on the date of Easter or because they always fall on the same day of the week within a specific time frame)
-    * `grade`  : The logical importance of the celebration, represented as a number from 0 to 7, used to calculate precedence compared to other possible events. The importance or precedence value will determine whether one event may suppress another event or have it moved to the next possible open slot according to certain criteria. A general association with liturgical terminology could be something like this:
-      - `0` = WEEKDAY
-      - `1` = COMMEMORATION
-      - `2` = OPTIONAL MEMORIAL
-      - `3` = MEMORIAL
-      - `4` = FEAST
-      - `5` = FEAST OF THE LORD
-      - `6` = SOLEMNITY
-      - `7` = event that has precedence over a solemnity
-    
-    However this association is not suitable for displaying the actual *grade* (or *'rank'*) of the festivity in liturgical terms, because some events have a logical importance that does not correspond with their portrayed grade, for example "All Souls Day" is called a "Commemoration" and yet it is given the same importance as a solemnity. Thus "All Souls Day" will have a grade of 6, but should be displayed as "Commemoration" rather than as "Solemnity". See the `display_grade` property which would contain the actual liturgical grade associated with the event, suitable for display.
-    * `common` : Indicates whether the liturgical texts for the celebration (in the case of memorials of saints) can be found in the Proper of Saints in the Roman Missal, or whether in the various Commons. In the former case the value will be simply `Proper`, in the latter case there will be a more complex construct:
-      - if it is possible to use liturgical texts from more than one common, the multiple possible commons will be listed as a comma separated list `,`
-      - each common has multiple categories of persons, with liturgical texts that are suitable for the specific category. The common and the specific category within the common will be separated by a colon `:`
-      An example value of the `common` property: `"Pastors:For a Bishop,Doctors"`. This means that it is possible to choose the liturgical texts either from the *Common of Pastors* or from the *Common of Doctors*; in the former case, the liturgical texts should be taken from the specific category *For a Bishop*. A textual representation ready for display would be something like this: *From the common of Pastors: For a Bishop; or from the Common of Doctors*. Please refer to the example scripts, whether the PHP example or the Javascript example, in order to understand better how to handle the interpretation and localization of these values, with all possible cases. 
-    * `date`   : a PHP style unix timestamp in UTC time. The actual time (hours, minutes, seconds) should be a zero value seeing that we deal only with all day events, and time is not of importance. For use in **Javascript**, multiply this value by 1000, because Javascript uses `milliseconds` whereas **PHP** uses `seconds` as a base for a UNIX timestamp. The timestamp value should be dealt with accordingly in each programming language used: as is if the language uses seconds as a base, or multiplying by 1000 if it uses milliseconds as a base.
-    * `display_grade` : a string which will be empty unless the grade of the festivity to be displayed does not correspond with the grades generally associated with the `grade` property (such as "All Souls Day" or )
-    * `liturgical_year` : the cycle of liturgical years that this event corresponds to. This property will only be present for events where it is applicable (Sundays and Weekdays of Ordinary Time or those liturgical events whose texts are based on the liturgical cycle), as can be noted in the sample data above. When present, it will have a localized value of `YEAR A`, `YEAR B`, or `YEAR C` for festive events or a value of `YEAR I`, `YEAR II` for weekday events (if an application makes a request for the Italian language, the values will contain `ANNO` instead of `YEAR`, and likewise for any localization requested).
-    * `has_vigil_mass` : boolean value to indicate whether there is a vigil Mass associated with this festivity on the preceding day. This property will only be present for liturgical events that would normally have Vigil Masses (Solemnities, Feasts of the Lord, Sundays...).
-    * `hasVesperI` : boolean value to indicate whether or not the first vespers for the festivity should be celebrated on the preceding day. This property will only be present for liturgical events that would normally have First Vespers (Solemnities, Feasts of the Lord, Sundays...).
-    * `has_vesper_ii` : boolean value to indicate whether or not the second vespers for the festivity should be celebrated in the evening of the same day. This property will only be present for liturgical events that would normally have Second Vespers (Solemnities, Feasts of the Lord, Sundays...).
-    * `is_vigil_mass` : boolean value to indicate whether the current celebration is a Vigil Mass for a festivity which will be celebrated on the following day. This property will only be present for liturgical events that are actually Vigil Mass events, therefore it will always have a value of true when it is present.
-    * `event_idx` : unique index number which indicates the order in which the liturgical event was generated by the API's engine / algorithm. Can be useful to order multiple events on the same day, in the order in which they were generated (which should usually correspond with the order of importance).
+## Calendar request parameters
 
-2. **`settings`**: has a value which is an object who's key => value pairs reflect the settings used in the request to produce this specific calendar. These are useful more or less just as feedback so that we can be sure that the calendar was effectively produced with the requesting settings. Example value of the `Settings` key:
-   ```javascript
-   "settings":{
-     "year":2020,
-     "epiphany":"JAN6",
-     "ascension":"SUNDAY",
-     "corpus_christi":"SUNDAY",
-     "Locale":"LA",
-     "return_type":"JSON"
-   }
-   ```
+While the calendar type, ID, and year are specified in the URL path, additional parameters can be passed
+as query parameters (GET) or in the request body (POST):
 
-3. **`metadata`**: gives a little more context about how the Calendar was generated. There are four properties:
-    * `version`: current version of the endpoint to which the request was sent
-    * `request_headers`: a JSON encoded string of the request headers that the API received from the requesting party, and which may have influenced the generation of the Calendar (for example, the `Accept` and the `Accept-Language` headers)
-    * `solemnities`: an array containing all of the Liturgical events that were added to the Solemnities collection
-    * `feasts`: an array containing all of the Liturgical events that were added to the Feasts collection
-    * `memorials`: an array containing all of the Liturgical events that were added to the Memorials collection
+- **`locale`**: Sets the language for the calendar response. The locale can also be set via the
+  `Accept-Language` header, which is the preferred method. The list of supported locales for each calendar
+  can be found in the `/calendars` discovery endpoint response.
+- **`epiphany`**: `JAN6` or `SUNDAY_JAN2_JAN8` (_default_: `JAN6`). Whether Epiphany falls on January 6th
+  or on the Sunday between January 2nd and January 8th. Each Conference of Bishops can opt to celebrate on
+  the Sunday.
+- **`ascension`**: `THURSDAY` or `SUNDAY` (_default_: `SUNDAY`). Whether the Ascension falls on a Thursday
+  or on a Sunday. Each Conference of Bishops can opt to celebrate on Sunday for pastoral reasons.
+- **`corpus_christi`**: `THURSDAY` or `SUNDAY` (_default_: `SUNDAY`). Whether Corpus Christi falls on a
+  Thursday or on a Sunday. Each Conference of Bishops can opt to celebrate on Sunday for pastoral reasons.
+- **`eternal_high_priest`**: `true` or `false` (_default_: `false`). Whether to include the feast of Jesus
+  Christ, Eternal High Priest in the calendar.
+- **`year_type`**: `CIVIL` or `LITURGICAL` (_default_: `LITURGICAL`). The liturgical year begins with the
+  first Sunday of Advent and ends with Saturday of the 34th week of Ordinary Time. The civil year returns
+  results from January 1st to December 31st.
+- **`return_type`**: `JSON`, `XML`, `YAML`, or `ICS` (_default_: `JSON`). The response format can also be
+  set via the `Accept` header (`application/json`, `application/xml`, `application/yaml`, or
+  `text/calendar`), which is the preferred method.
 
-4. **`messages`**: has a value which is an array containing all of the significant operations done in the calculation of the requested Liturgical Calendar, with links to the Decrees of the Congregation for Divine Worship where applicable. Useful for understanding how or why the calculations were done, and what changes have been applied in the generation of the Calendar. A small sample portion of data that can be returned:
-    
-    ```javascript
-    "messages": [
-        "<i>'4th Sunday of Ordinary Time'<\/i> is superseded by a Solemnity in the year 2020.",
-        "<i>'31st Sunday of Ordinary Time'<\/i> is superseded by a Solemnity in the year 2020.",
-        "<i>'11th Sunday of Ordinary Time'<\/i> is superseded by a Solemnity in the year 2020.",
-        "The Feast <i>'Saints Philip and James, Apostles'<\/i>, usually celebrated on May 3rd, is suppressed by a Sunday or a Solemnity in the year 2020.",
-        "The Feast <i>'Visitation of the Blessed Virgin Mary'<\/i>, usually celebrated on May 31st, is suppressed by a Sunday or a Solemnity in the year 2020.",
-        "The Feast <i>'Saint Luke the Evangelist'<\/i>, usually celebrated on October 18th, is suppressed by a Sunday or a Solemnity in the year 2020.",
-        "The Feast <i>'Saint John, Apostle and Evangelist'<\/i>, usually celebrated on December 27th, is suppressed by a Sunday or a Solemnity in the year 2020.",
-        "<i>'First day before Epiphany'<\/i> is superseded the Memorial <i>'Saints Basil the Great and Gregory Nazianzen, bishops and doctors'<\/i> in the year 2020.",
-        "The Memorial <i>'Saints Timothy and Titus, bishops'<\/i>, usually celebrated on January 26th, is suppressed by a Sunday, a Solemnity or a Feast in the year 2020.",
-        "The Memorial <i>'Saint Polycarp, bishop and martyr'<\/i>, usually celebrated on February 23rd, is suppressed by a Sunday, a Solemnity or a Feast in the year 2020.",
-        "The Memorial <i>'Saints Perpetua and Felicity, martyrs'<\/i> falls within the Lenten season in the year 2020, rank reduced to Commemoration.",
-        "The Memorial <i>'Saint John Baptist de la Salle, priest'<\/i> falls within the Lenten season in the year 2020, rank reduced to Commemoration."
-    ]
-    ```
+When a national or diocesan calendar is requested (via the URL path), the `epiphany`, `ascension`, and
+`corpus_christi` parameters are automatically set to the values defined for that calendar. The `locale`
+is set to the default locale for the calendar, unless overridden by the `Accept-Language` header.
 
+The `year` parameter (range 1970-9999, _default_: current year) is specified as a path segment rather than
+a query parameter.
+
+Parameter names are lowercase. Enum parameter values are uppercase.
+
+## Structure of the responses
+
+The JSON response from the `/calendar` endpoint contains four top-level properties:
+`litcal`, `settings`, `metadata`, and `messages`.
+
+### `litcal`
+
+An array of objects representing the liturgical events generated for the requested calendar. Each event
+object contains the following properties:
+
+**Always present:**
+
+| Property                  | Type           | Description                                                        |
+| ------------------------- | -------------- | ------------------------------------------------------------------ |
+| `event_key`               | string         | Unique identifier for the event (e.g., `"MotherGod"`)              |
+| `event_idx`               | int            | Generation order index, useful for ordering events on the same day |
+| `name`                    | string         | Localized display name of the event                                |
+| `date`                    | string         | RFC 3339 datetime (e.g., `"2025-01-01T00:00:00+00:00"`)            |
+| `year`                    | int            | Civil year                                                         |
+| `month`                   | int            | Month number (1-12)                                                |
+| `day`                     | int            | Day of month (1-31)                                                |
+| `month_short`             | string         | Localized abbreviated month name                                   |
+| `month_long`              | string         | Localized full month name                                          |
+| `day_of_the_week_iso8601` | int            | Day of week (1=Monday, 7=Sunday)                                   |
+| `day_of_the_week_short`   | string         | Localized abbreviated weekday name                                 |
+| `day_of_the_week_long`    | string         | Localized full weekday name                                        |
+| `color`                   | array\<string> | Liturgical colors (e.g., `["white"]` or `["red","white"]`)         |
+| `color_lcl`               | array\<string> | Localized color names                                              |
+| `type`                    | string         | `"fixed"` or `"mobile"`                                            |
+| `grade`                   | int            | Numeric grade (0-7), used for precedence calculations              |
+| `grade_lcl`               | string         | Localized grade name (e.g., "Solemnity")                           |
+| `grade_abbr`              | string         | Localized abbreviated grade name                                   |
+| `grade_display`           | string or null | Override display grade when it differs from the numeric grade      |
+| `common`                  | array\<string> | Liturgical commons (e.g., `["Pastores:For a Bishop"]`)             |
+| `common_lcl`              | string         | Localized commons text ready for display                           |
+| `readings`                | object         | Lectionary readings for the event                                  |
+
+**Conditional** (present only when applicable):
+
+| Property                 | Type   | Description                                                            |
+| ------------------------ | ------ | ---------------------------------------------------------------------- |
+| `liturgical_year`        | string | Lectionary cycle (e.g., `"Year A"`, `"Year I"`)                        |
+| `liturgical_season`      | string | Season enum (e.g., `"ADVENT"`, `"LENT"`, `"ORDINARY_TIME"`)            |
+| `liturgical_season_lcl`  | string | Localized season name                                                  |
+| `psalter_week`           | int    | Psalter week (1-4)                                                     |
+| `has_vigil_mass`         | bool   | Whether a vigil Mass exists on the preceding day                       |
+| `has_vesper_i`           | bool   | Whether first vespers should be celebrated on the preceding day        |
+| `has_vesper_ii`          | bool   | Whether second vespers should be celebrated                            |
+| `is_vigil_mass`          | bool   | Whether this event itself is a vigil Mass (always `true` when present) |
+| `is_vigil_for`           | string | The `event_key` of the event this vigil precedes                       |
+| `holy_day_of_obligation` | bool   | Whether this is a holy day of obligation (only present when `true`)    |
+
+**Notes on specific properties:**
+
+- **`date`**: Uses RFC 3339 format. The time component is always `00:00:00+00:00` (UTC). In JavaScript,
+  `new Date("2025-01-01T00:00:00+00:00")` parses this natively. When formatting for display, use
+  `timeZone: 'UTC'` with `Intl.DateTimeFormat` to avoid off-by-one errors from timezone offsets.
+
+- **`color`**: An array of lowercase English color strings: `"green"`, `"purple"`, `"white"`, `"red"`,
+  or `"rose"`. Multiple colors indicate that a choice is available (e.g., commons with different
+  liturgical colors). The `color_lcl` array provides the same colors translated to the requested locale.
+
+- **`grade`**: Numeric values map to liturgical grades: 0=weekday, 1=commemoration, 2=optional memorial,
+  3=memorial, 4=feast, 5=feast of the Lord, 6=solemnity, 7=higher precedence than a solemnity. Some
+  events have a logical grade that differs from their display grade (e.g., "All Souls Day" has grade 6
+  but displays as "Commemoration"). Use `grade_display` when it is non-null; otherwise fall back to
+  `grade_lcl` or `grade_abbr`.
+
+- **`common`**: An array of strings. Each string identifies a liturgical common, optionally with a
+  specific category separated by a colon (e.g., `"Pastores:For a Bishop"`). When the celebration has
+  Proper texts, the array contains `["Proper"]`. The `common_lcl` property provides a pre-formatted
+  localized string ready for display.
+
+### `settings`
+
+An object reflecting the settings that were used to generate the calendar:
+
+```json
+{
+  "year": 2025,
+  "epiphany": "JAN6",
+  "ascension": "SUNDAY",
+  "corpus_christi": "SUNDAY",
+  "eternal_high_priest": false,
+  "locale": "la",
+  "return_type": "json",
+  "year_type": "LITURGICAL"
+}
+```
+
+When a national or diocesan calendar was requested, additional properties `national_calendar` and/or
+`diocesan_calendar` are included.
+
+### `metadata`
+
+Provides context about how the calendar was generated:
+
+| Property               | Type           | Description                                            |
+| ---------------------- | -------------- | ------------------------------------------------------ |
+| `version`              | string         | API version                                            |
+| `timestamp`            | int            | Unix timestamp when the response was generated         |
+| `date_time`            | string         | RFC 3339 datetime when the response was generated      |
+| `request_headers`      | object         | Relevant request headers received by the API           |
+| `solemnities`          | array\<string> | Event keys of all solemnities in the calendar          |
+| `solemnities_lord_bvm` | array\<string> | Event keys of solemnities of the Lord and the BVM      |
+| `feasts_lord`          | array\<string> | Event keys of feasts of the Lord                       |
+| `feasts`               | array\<string> | Event keys of all feasts                               |
+| `memorials`            | array\<string> | Event keys of all memorials                            |
+| `suppressed_events`    | array\<string> | Event keys of events suppressed by higher celebrations |
+| `reinstated_events`    | array\<string> | Event keys of events that were reinstated              |
+
+When a diocesan calendar is requested, the metadata also includes a `diocese_name` property.
+
+### `messages`
+
+An array of strings describing the significant operations performed during calendar generation, such as
+event suppressions, date movements, rank reductions, and decree applications. Useful for understanding
+how or why the calculations were done.
