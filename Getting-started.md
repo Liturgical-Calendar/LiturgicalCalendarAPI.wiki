@@ -1,20 +1,15 @@
-This guide covers setting up the LiturgicalCalendar project for local development. There are two
-approaches: native PHP or Docker Compose.
+This guide covers setting up the LiturgicalCalendar project for local development.
 
 ## Prerequisites
 
-### Native PHP
-
 - **PHP 8.4+** with the following extensions: `intl`, `zip`, `calendar`, `yaml`, `gettext`
 - **Composer** for dependency management
-- **PostgreSQL** (optional, only needed for RBAC/authentication features)
+- **Docker** and **Docker Compose** (optional, for infrastructure services)
+- **PostgreSQL** (optional, only needed for RBAC/authentication features — or use the Docker stack)
 
-### Docker
+## API setup
 
-- **Docker** and **Docker Compose**
-- No local PHP installation required
-
-## Cloning the repository
+### Clone and install
 
 ```bash
 git clone https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI.git
@@ -22,7 +17,7 @@ cd LiturgicalCalendarAPI
 composer install
 ```
 
-## Environment configuration
+### Environment configuration
 
 Copy the example environment file and adjust as needed:
 
@@ -39,11 +34,9 @@ The key variables for local development are:
 
 See `.env.example` for the full list of configuration options with documentation.
 
-## Running the API server
+### Running the API server
 
-### Option A: Native PHP
-
-The API requires a multi-worker setup (6 workers) because it uses PHP's built-in server:
+The API requires a multi-worker setup (6 workers) using PHP's built-in server:
 
 ```bash
 composer start    # Starts the server on localhost:8000
@@ -59,9 +52,11 @@ Alternatively, use the shell script directly:
 If using VS Code, you can start the server via <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (the
 project includes a `tasks.json` configuration).
 
-### Option B: Docker Compose
+### Infrastructure services (Docker Compose)
 
-The `docker-compose.yml` in the API repository provides the full infrastructure stack:
+The `docker-compose.yml` in the API repository provides the supporting infrastructure services.
+These are **not** required for basic API development, but are needed when working on
+authentication and RBAC features:
 
 - **Zitadel** — OIDC identity provider
 - **Login V2** — Zitadel login UI
@@ -74,8 +69,43 @@ The `docker-compose.yml` in the API repository provides the full infrastructure 
 docker compose up -d
 ```
 
-See `infrastructure/README.md` in the API repository for detailed setup instructions, port
-assignments, and troubleshooting.
+The API itself still runs natively via `composer start` — the Docker stack only provides the
+services the API connects to. See `infrastructure/README.md` in the API repository for detailed
+setup instructions, port assignments, and troubleshooting.
+
+## Frontend setup
+
+The frontend is a separate repository with two setup options.
+
+### Option A: Native PHP (alongside the API)
+
+```bash
+git clone https://github.com/Liturgical-Calendar/LiturgicalCalendarFrontend.git
+cd LiturgicalCalendarFrontend
+composer install
+cp .env.example .env.development
+```
+
+Start the frontend development server (ensure the API is running first):
+
+```bash
+php -S localhost:3000
+```
+
+### Option B: Full-stack Docker Compose
+
+The frontend repository has its own `docker-compose.yml` that orchestrates the **entire stack** —
+API, frontend, test interface, and all infrastructure services — without requiring a local PHP
+installation:
+
+```bash
+git clone https://github.com/Liturgical-Calendar/LiturgicalCalendarFrontend.git
+cd LiturgicalCalendarFrontend
+docker compose up -d
+```
+
+See the [Frontend README](https://github.com/Liturgical-Calendar/LiturgicalCalendarFrontend#readme)
+for details on the full-stack Docker setup.
 
 ## Running tests
 
@@ -102,28 +132,6 @@ composer parallel-lint # PHP syntax checking
 composer lint:md       # Markdown linting
 ```
 
-## Frontend setup
-
-The frontend is a separate repository. To set it up alongside the API:
-
-```bash
-git clone https://github.com/Liturgical-Calendar/LiturgicalCalendarFrontend.git
-cd LiturgicalCalendarFrontend
-composer install
-cp .env.example .env.development
-```
-
-Start the frontend development server (ensure the API is running first):
-
-```bash
-php -S localhost:3000
-```
-
-The frontend repository also has its own `docker-compose.yml` that orchestrates the full stack
-including the API, frontend, and test interface. See the
-[Frontend README](https://github.com/Liturgical-Calendar/LiturgicalCalendarFrontend#readme)
-for details.
-
 ## WebSocket test server
 
 The liturgical event test interface uses a WebSocket server:
@@ -140,7 +148,7 @@ See [[Unit Test server and interface]] for details.
 - [API README](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI#readme) — full project
   description, data sources, and characteristics
 - [Infrastructure README](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/infrastructure/README.md) —
-  Docker Compose stack details and troubleshooting
+  Docker Compose infrastructure details and troubleshooting
 - [[Source data]] — how the liturgical calendar source data is organized
 - [[Translating]] — contributing translations via Weblate
 
