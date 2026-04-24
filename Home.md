@@ -9,12 +9,14 @@ diocesan calendars. Calendar data is served in JSON, YAML, XML, or ICS format.
 Subscribe to the liturgical calendar in your calendar app.
 
 - [[Calendar subscriptions]] — Subscribe in Google Calendar, iPhone, Outlook, and more
+- [Alexa skill](https://github.com/Liturgical-Calendar/AmazonAlexa-newsbrief) — Liturgy of the Day
+  newsbrief for Amazon Alexa
 
 ## For Webmasters
 
 Display liturgical calendar data on your website using the official component libraries.
 
-- [[Using the API on your website]] — Component libraries for PHP and JavaScript, Alexa skill
+- [[Using the API on your website]] — Component libraries for PHP and JavaScript
 
 ## For Developers
 

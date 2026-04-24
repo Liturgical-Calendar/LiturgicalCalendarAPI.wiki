@@ -55,8 +55,3 @@ of the API, including calendar subscription URLs, request parameter configuratio
 A ready-made page for looking up the liturgy on any given date is available at
 <https://litcal.johnromanodorazio.com/liturgyOfAnyDay.php>. This page is built with the
 `liturgy-components-js` library and can serve as a reference implementation.
-
-## Alexa skill
-
-An Amazon Alexa newsbrief skill that reads the Liturgy of the Day is available at
-<https://github.com/Liturgical-Calendar/AmazonAlexa-newsbrief>.
