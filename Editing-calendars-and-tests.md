@@ -40,8 +40,14 @@ calendar.
 
 ### Step 4: Edit calendar data
 
-With the `calendar_editor` role and editor permission for a specific calendar, you can use the API to
-modify calendar definitions:
+With the `calendar_editor` role and editor permission for a specific calendar, you can edit calendar
+definitions through the **administration area** of the
+[Liturgical Calendar website](https://litcal.johnromanodorazio.com). The website provides a form-based
+interface for managing national and diocesan calendar data, accessible from the
+[Extending the calendar](https://litcal.johnromanodorazio.com/extending.php) page once you are logged
+in with the appropriate permissions.
+
+For technical reference, the underlying API endpoints are:
 
 - `PUT /data/nation/{calendar_id}` — update a national calendar definition
 - `PATCH /data/nation/{calendar_id}` — partially update a national calendar definition
@@ -75,14 +81,19 @@ From the **Permission Requests** page, submit a request with:
 
 ### Step 4: Create or edit tests
 
-With the `test_editor` role and editor permission, you can manage test definitions via the API:
+With the `test_editor` role and editor permission, you can create and manage test definitions through
+the [Unit Test interface](https://litcal-tests.johnromanodorazio.com), which provides a user-friendly
+interface for defining assertions about liturgical events. See [[Unit Test server and interface]] for
+details on the test frontend.
+
+Test definitions are JSON files that specify assertions about liturgical events across calendar years.
+See [[Liturgical event tests]] for the full JSON structure, test types, and assertion format.
+
+For technical reference, the underlying API endpoints are:
 
 - `POST /tests` — create a new test definition
 - `PUT /tests/{test_name}` — update an existing test definition
 - `DELETE /tests/{test_name}` — remove a test definition
-
-Test definitions are JSON files that specify assertions about liturgical events across calendar years.
-See [[Liturgical event tests]] for the full JSON structure, test types, and assertion format.
 
 ## How permissions work
 
