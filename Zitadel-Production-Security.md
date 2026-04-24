@@ -105,10 +105,10 @@ openssl rand -hex 32
 
 Authentication tokens are stored in HttpOnly cookies:
 
-| Cookie                | Path    | SameSite | Secure    | Purpose                             |
-|-----------------------|---------|----------|-----------|-------------------------------------|
-| `litcal_access_token` | `/`     | Lax      | Over HTTPS | Access token for API requests       |
-| `litcal_refresh_token`| `/auth` | Strict   | Over HTTPS | Refresh token (auth endpoints only) |
+| Cookie                 | Path    | SameSite | Secure     | Purpose                             |
+| ---------------------- | ------- | -------- | ---------- | ----------------------------------- |
+| `litcal_access_token`  | `/`     | Lax      | Over HTTPS | Access token for API requests       |
+| `litcal_refresh_token` | `/auth` | Strict   | Over HTTPS | Refresh token (auth endpoints only) |
 
 These cookies:
 
@@ -130,10 +130,10 @@ Auth endpoint error responses only reflect validated origins as a security measu
 
 ### Environment-Based Behavior
 
-| Environment              | Behavior                                                           |
-|--------------------------|--------------------------------------------------------------------|
+| Environment              | Behavior                                                             |
+| ------------------------ | -------------------------------------------------------------------- |
 | `development` / `test`   | Falls back to default password "password" if hash is invalid/missing |
-| `staging` / `production` | Requires valid `ADMIN_PASSWORD_HASH` (throws exception if missing) |
+| `staging` / `production` | Requires valid `ADMIN_PASSWORD_HASH` (throws exception if missing)   |
 
 ### Generating a Password Hash
 
@@ -152,12 +152,12 @@ Authentication events are logged to:
 
 ### Events Logged
 
-| Level   | Event                   |
-|---------|-------------------------|
-| INFO    | Successful logins       |
-| INFO    | Logouts                 |
-| WARNING | Failed login attempts   |
-| WARNING | Rate-limited requests   |
+| Level   | Event                 |
+| ------- | --------------------- |
+| INFO    | Successful logins     |
+| INFO    | Logouts               |
+| WARNING | Failed login attempts |
+| WARNING | Rate-limited requests |
 
 ### Example Log Entries
 

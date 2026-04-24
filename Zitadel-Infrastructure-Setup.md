@@ -17,12 +17,12 @@ docker compose up -d
 
 This starts four services:
 
-| Service    | URL                                     | Purpose                              |
-|------------|-----------------------------------------|--------------------------------------|
-| Zitadel    | http://localhost:8080/ui/console         | Admin console                        |
-| Login V2   | http://localhost:8081/ui/v2/login        | Authentication UI                    |
-| PostgreSQL | localhost:5432                           | Database                             |
-| Adminer    | http://localhost:8088                    | Database management UI               |
+| Service    | URL                                 | Purpose                |
+| ---------- | ----------------------------------- | ---------------------- |
+| Zitadel    | <http://localhost:8080/ui/console>  | Admin console          |
+| Login V2   | <http://localhost:8081/ui/v2/login> | Authentication UI      |
+| PostgreSQL | localhost:5432                      | Database               |
+| Adminer    | <http://localhost:8088>             | Database management UI |
 
 ## Initial Zitadel Configuration
 
@@ -30,7 +30,7 @@ After the services are running, configure the Zitadel project:
 
 ### 1. Log in to the Console
 
-Open http://localhost:8080/ui/console and log in with the default admin credentials:
+Open <http://localhost:8080/ui/console> and log in with the default admin credentials:
 
 - **Username:** `root@LiturgicalCalendar.localhost`
 - **Password:** `RootPassword1!`
@@ -43,12 +43,12 @@ Create a project named **"LiturgicalCalendar"**.
 
 In the project, create these roles:
 
-| Role              | Description                               |
-|-------------------|-------------------------------------------|
-| `admin`           | System administrator                      |
-| `developer`       | API consumer (register apps, API keys)    |
-| `calendar_editor` | Calendar data contributor                 |
-| `test_editor`     | Test definition author                    |
+| Role              | Description                            |
+| ----------------- | -------------------------------------- |
+| `admin`           | System administrator                   |
+| `developer`       | API consumer (register apps, API keys) |
+| `calendar_editor` | Calendar data contributor              |
+| `test_editor`     | Test definition author                 |
 
 ### 4. Create Applications
 
@@ -118,13 +118,13 @@ docker compose exec db psql -U litcal -d litcal -f /path/to/migration.sql
 
 Migration files are in `migrations/`:
 
-| Migration                              | Purpose                                          |
-|----------------------------------------|--------------------------------------------------|
-| `001_create_rbac_tables.sql`           | Base RBAC schema (may overlap with init-db.sql)  |
-| `002_add_application_approval_status.sql` | Application approval workflow columns         |
-| `003_add_role_request_revoked_status.sql` | Role revocation status support               |
-| `004_add_zitadel_sync_status.sql`      | Sync tracking between app DB and Zitadel         |
-| `005_add_application_requested_scope.sql` | Read/write scope for applications             |
+| Migration                                 | Purpose                                         |
+| ----------------------------------------- | ----------------------------------------------- |
+| `001_create_rbac_tables.sql`              | Base RBAC schema (may overlap with init-db.sql) |
+| `002_add_application_approval_status.sql` | Application approval workflow columns           |
+| `003_add_role_request_revoked_status.sql` | Role revocation status support                  |
+| `004_add_zitadel_sync_status.sql`         | Sync tracking between app DB and Zitadel        |
+| `005_add_application_requested_scope.sql` | Read/write scope for applications               |
 
 ## Useful Commands
 
