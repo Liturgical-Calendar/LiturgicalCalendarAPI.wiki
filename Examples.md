@@ -1,5 +1,8 @@
 # Examples
 
+_Looking to display liturgical data on your website? See
+[[Using the API on your website]] for a user-friendly introduction to the component libraries._
+
 ## Component libraries
 
 The recommended way to integrate with the Liturgical Calendar API is through the official component

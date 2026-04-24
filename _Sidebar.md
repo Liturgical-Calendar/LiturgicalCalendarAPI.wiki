@@ -2,23 +2,33 @@
 
 - [[Home]]
 
-**API Usage**
+**For Users**
 
-- [[Examples]]
 - [[Calendar subscriptions]]
+- [[Using the API on your website]]
+
+**For Developers**
+
+- [[API Reference]]
+- [[Examples]]
+- [OpenAPI Docs](https://litcal.johnromanodorazio.com/dist/)
+
+**For Contributors**
+
+- [[Getting started]]
 - [[Source data]]
 - [[Translating]]
 
-**Authentication & RBAC**
+_Testing_
+
+- [[How to write unit tests]]
+- [[Liturgical event tests]]
+- [[Unit Test server and interface]]
+
+_Authentication & RBAC_
 
 - [[Zitadel RBAC Overview]]
 - [[Zitadel Infrastructure Setup]]
 - [[Zitadel Production Deployment]]
 - [[Zitadel Production Security]]
 - [[Zitadel Implementation Status]]
-
-**Testing**
-
-- [[How to write unit tests]]
-- [[Liturgical event tests]]
-- [[Unit Test server and interface]]
