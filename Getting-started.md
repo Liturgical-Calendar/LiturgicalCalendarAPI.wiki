@@ -65,7 +65,7 @@ authentication and RBAC features:
 - **Mailpit** — email testing
 - **Adminer** — database UI
 
-The setup is automated via scripts:
+The setup is automated via two scripts:
 
 ```bash
 # Start Docker stack, configure Zitadel (project, roles, OIDC apps),
@@ -73,7 +73,7 @@ The setup is automated via scripts:
 ./scripts/setup-zitadel.sh --docker-init --update-env
 
 # Create the OpenFGA store, load the authorization model,
-# and update .env.local with store/model IDs:
+# and update .env files with store/model IDs:
 ./scripts/setup-openfga.sh --update-env
 ```
 
@@ -81,6 +81,12 @@ The Zitadel script handles creating the project, roles (`admin`, `developer`, `c
 `test_editor`), OIDC applications, service accounts, and writing all credentials to the relevant
 `.env` files. It also restarts app containers if they exist in the compose stack to pick up the
 new environment variables.
+
+Both scripts use `--update-env` to automatically write credentials to your environment files. They
+look for files in priority order: `.env.local`, `.env.development`, `.env` — and update whichever
+one exists. The Zitadel script also writes Docker Compose variables to the root `.env` file (used
+by `docker-compose.yml` for service configuration). Additionally, both scripts discover sibling
+project directories (Frontend, UnitTestInterface) and update their `.env` files as well.
 
 The API itself still runs natively via `composer start` — the Docker stack only provides the
 services the API connects to. See
