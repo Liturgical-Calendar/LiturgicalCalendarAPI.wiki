@@ -6,10 +6,14 @@ diocesan calendars. Calendar data is served in JSON, YAML, XML, or ICS format.
 
 ## For Users
 
-Subscribe to the liturgical calendar in your calendar app, use the Alexa skill, or display liturgical
-data on your website.
+Subscribe to the liturgical calendar in your calendar app.
 
 - [[Calendar subscriptions]] — Subscribe in Google Calendar, iPhone, Outlook, and more
+
+## For Webmasters
+
+Display liturgical calendar data on your website using the official component libraries.
+
 - [[Using the API on your website]] — Component libraries for PHP and JavaScript, Alexa skill
 
 ## For Developers

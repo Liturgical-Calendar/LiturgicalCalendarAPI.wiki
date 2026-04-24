@@ -5,6 +5,9 @@
 **For Users**
 
 - [[Calendar subscriptions]]
+
+**For Webmasters**
+
 - [[Using the API on your website]]
 
 **For Developers**
