@@ -10,6 +10,10 @@
 
 - [[Using the API on your website]]
 
+**For Liturgists**
+
+- [[Editing calendars and tests]]
+
 **For Developers**
 
 - [[API Reference]]

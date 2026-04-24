@@ -18,6 +18,12 @@ Display liturgical calendar data on your website using the official component li
 
 - [[Using the API on your website]] — Component libraries for PHP and JavaScript
 
+## For Liturgists
+
+Contribute your liturgical expertise by editing calendar definitions or creating correctness tests.
+
+- [[Editing calendars and tests]] — How to become a calendar editor or test editor
+
 ## For Developers
 
 Integrate the Liturgical Calendar API into your applications.
