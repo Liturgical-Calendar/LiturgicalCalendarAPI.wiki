@@ -65,13 +65,36 @@ authentication and RBAC features:
 - **Mailpit** — email testing
 - **Adminer** — database UI
 
-```bash
-docker compose up -d
-```
+The setup involves several steps:
+
+1. Start the containers:
+
+   ```bash
+   docker compose up -d
+   ```
+
+2. Configure the Zitadel project (create project, roles, and applications) via the Zitadel Console
+   at <http://localhost:8080/ui/console>. See `infrastructure/README.md` for the detailed steps.
+
+3. Run the OpenFGA setup script:
+
+   ```bash
+   ./scripts/setup-openfga.sh --update-env
+   ```
+
+4. Update `.env.local` with the Zitadel client IDs, project ID, and database credentials from the
+   previous steps.
+
+5. Restart the containers to pick up the new environment variables:
+
+   ```bash
+   docker compose down && docker compose up -d
+   ```
 
 The API itself still runs natively via `composer start` — the Docker stack only provides the
-services the API connects to. See `infrastructure/README.md` in the API repository for detailed
-setup instructions, port assignments, and troubleshooting.
+services the API connects to. See
+[infrastructure/README.md](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/blob/development/infrastructure/README.md)
+for the full setup walkthrough, port assignments, and troubleshooting.
 
 ## Frontend setup
 
