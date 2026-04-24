@@ -1,5 +1,3 @@
-# API Reference
-
 ## Authentication
 
 Read-only endpoints (`/calendar`, `/calendars`, `/events`, `/easter`, `/schemas`) are publicly

@@ -1,5 +1,3 @@
-# Zitadel Implementation Status
-
 This page tracks what has been implemented and what remains to be done for the Zitadel RBAC integration.
 
 ## Completed

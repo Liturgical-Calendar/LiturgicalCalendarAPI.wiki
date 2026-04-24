@@ -1,5 +1,3 @@
-# Languages
-
 We use `gettext` for PHP translation strings, and `i18next` for javascript translation strings. These are handled with Weblate. Join the Weblate project to contribute to translations.
 
 ## Current status

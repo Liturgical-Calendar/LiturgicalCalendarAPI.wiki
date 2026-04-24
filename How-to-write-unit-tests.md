@@ -1,5 +1,3 @@
-# How to write unit tests
-
 The LiturgicalCalendar API uses [PHPUnit 12](https://phpunit.de/) for testing. All tests live in the `phpunit_tests/`
 directory and are automatically discovered by PHPUnit via the `phpunit.xml.dist` configuration.
 

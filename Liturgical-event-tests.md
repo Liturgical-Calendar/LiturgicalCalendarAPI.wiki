@@ -1,5 +1,3 @@
-# Liturgical event tests
-
 Liturgical event tests verify the **liturgical correctness** of the calendar output: that events fall on
 the right dates, respect precedence rules, appear only in the years they should, and are correctly moved
 when they coincide with higher-ranking celebrations. These are distinct from the

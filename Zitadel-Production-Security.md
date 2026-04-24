@@ -1,5 +1,3 @@
-# Zitadel Production Security
-
 This page covers the security features and configuration required for production deployments.
 
 ## Security Checklist

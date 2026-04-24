@@ -1,5 +1,3 @@
-# Unit Test server and interface
-
 ## Frontend
 
 The Unit Test frontend can be found at <https://litcal-tests.johnromanodorazio.com>. This interface has

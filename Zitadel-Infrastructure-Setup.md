@@ -1,5 +1,3 @@
-# Zitadel Infrastructure Setup
-
 This page covers how to set up the Zitadel infrastructure for local development.
 
 ## Prerequisites

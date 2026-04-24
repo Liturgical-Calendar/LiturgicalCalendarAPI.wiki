@@ -1,5 +1,3 @@
-# Zitadel Production Deployment
-
 This page covers the steps to deploy Zitadel and the RBAC system to a production server.
 
 ## Hosting Options

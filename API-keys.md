@@ -1,5 +1,3 @@
-# API keys
-
 Read-only endpoints (`/calendar`, `/calendars`, `/events`, `/easter`) are publicly accessible without
 authentication. However, if you plan to make frequent requests, you should register as a developer and
 obtain an API key. Write endpoints (`PUT`/`PATCH`/`DELETE` on `/data`, `/tests`, `/temporale`) always

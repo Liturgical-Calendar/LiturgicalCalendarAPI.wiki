@@ -1,5 +1,3 @@
-# Using the API on your website
-
 The Liturgical Calendar API provides liturgical calendar data that can be displayed on any website.
 The easiest way to get started is through one of the official component libraries, which handle API
 communication and UI rendering.

@@ -1,5 +1,3 @@
-# Getting started
-
 This guide covers setting up the LiturgicalCalendar project for local development. There are two
 approaches: native PHP or Docker Compose.
 

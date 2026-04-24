@@ -1,5 +1,3 @@
-# Examples
-
 _Looking to display liturgical data on your website? See
 [[Using the API on your website]] for a user-friendly introduction to the component libraries._
 

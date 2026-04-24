@@ -1,5 +1,3 @@
-# Editing calendars and tests
-
 The Liturgical Calendar project allows qualified liturgists to contribute by editing national and
 diocesan calendar definitions, or by creating and maintaining liturgical event correctness tests.
 Both workflows require registering on the

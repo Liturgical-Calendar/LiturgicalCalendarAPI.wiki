@@ -1,5 +1,3 @@
-# Liturgical Calendar API
-
 An API that generates the Roman Catholic liturgical calendar for any given year, based on the General
 Roman Calendar. It calculates mobile festivities, handles precedence rules, and supports national and
 diocesan calendars. Calendar data is served in JSON, YAML, XML, or ICS format.

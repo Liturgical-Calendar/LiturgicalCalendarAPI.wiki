@@ -1,5 +1,3 @@
-# Calendar subscriptions
-
 The API can return liturgical calendar data in ICS format (`text/calendar`), which allows calendar
 applications to subscribe to the liturgical calendar and receive automatic updates. Subscription URLs
 can be obtained from the

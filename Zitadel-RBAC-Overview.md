@@ -1,5 +1,3 @@
-# Zitadel RBAC Overview
-
 The LiturgicalCalendar API uses [Zitadel](https://zitadel.com/) as its identity provider for OIDC-based authentication, role-based access control (RBAC), and user management. This replaces the earlier self-hosted JWT-only authentication (Phase 0) with an enterprise-grade identity platform.
 
 ## Architecture
