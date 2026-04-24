@@ -19,5 +19,6 @@
 
 **Testing**
 
-- [[Unit Test server and interface]]
 - [[How to write unit tests]]
+- [[Liturgical event tests]]
+- [[Unit Test server and interface]]
