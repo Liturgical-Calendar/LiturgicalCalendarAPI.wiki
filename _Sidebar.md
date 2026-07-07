@@ -36,6 +36,8 @@ _Testing_
 _Authentication & RBAC_
 
 - [[Zitadel RBAC Overview]]
+- [[Calendar Governance Model]]
+- [[OpenFGA Fine-Grained Authorization]]
 - [[Zitadel Infrastructure Setup]]
 - [[Zitadel Production Deployment]]
 - [[Zitadel Production Security]]

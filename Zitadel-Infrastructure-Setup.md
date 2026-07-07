@@ -13,14 +13,23 @@ From the `LiturgicalCalendarAPI` directory:
 docker compose up -d
 ```
 
-This starts four services:
+This starts the following services:
 
-| Service    | URL                                 | Purpose                |
-| ---------- | ----------------------------------- | ---------------------- |
-| Zitadel    | <http://localhost:8080/ui/console>  | Admin console          |
-| Login V2   | <http://localhost:8081/ui/v2/login> | Authentication UI      |
-| PostgreSQL | localhost:5432                      | Database               |
-| Adminer    | <http://localhost:8088>             | Database management UI |
+| Service    | URL                                 | Purpose                                       |
+| ---------- | ----------------------------------- | --------------------------------------------- |
+| Zitadel    | <http://localhost:8080/ui/console>  | Admin console                                 |
+| Login V2   | <http://localhost:8081/ui/v2/login> | Authentication UI                             |
+| PostgreSQL | localhost:5432                      | Database (zitadel, litcal, openfga databases) |
+| OpenFGA    | <http://localhost:8083>             | Fine-grained authorization (HTTP API)         |
+| Adminer    | <http://localhost:8088>             | Database management UI                        |
+| Mailpit    | <http://localhost:8025>             | Local email testing UI                        |
+
+After the services are up, create the OpenFGA store and load the authorization model (see
+[[OpenFGA Fine-Grained Authorization]]):
+
+```bash
+./scripts/setup-openfga.sh --update-env
+```
 
 ## Initial Zitadel Configuration
 
@@ -95,34 +104,24 @@ DB_PASSWORD=litcal_secure_password
 
 ## Database Initialization
 
-The `infrastructure/init-db.sql` script runs automatically on first PostgreSQL startup and creates:
-
-- **`zitadel` database** - Managed entirely by Zitadel (users, orgs, projects, roles)
-- **`litcal` database** - Application-specific RBAC tables (role requests, permissions, applications, API keys, audit log)
-
-The `pgcrypto` extension is enabled for UUID generation.
+The `scripts/init-db.sql` script runs automatically on first PostgreSQL startup. It is
+bootstrap-only: it creates the database roles and databases (including the `zitadel` database
+managed entirely by Zitadel, the `litcal` application database, and the `openfga` database) and
+enables the `pgcrypto` extension for UUID generation.
 
 ## Running Migrations
 
-After the initial setup, apply the incremental migrations to the `litcal` database:
+The application schema (access requests, applications, API keys, outbox, audit log) is managed
+with [Doctrine Migrations](https://www.doctrine-project.org/projects/migrations.html). Migration
+classes live in `src/Migrations/`. Apply them with:
 
 ```bash
-# Connect to the litcal database
-docker compose exec db psql -U litcal -d litcal
-
-# Or apply migration files directly
-docker compose exec db psql -U litcal -d litcal -f /path/to/migration.sql
+composer db:migrate              # Apply pending migrations
+composer db:migrations:status    # Show applied/pending versions
 ```
 
-Migration files are in `migrations/`:
-
-| Migration                                 | Purpose                                         |
-| ----------------------------------------- | ----------------------------------------------- |
-| `001_create_rbac_tables.sql`              | Base RBAC schema (may overlap with init-db.sql) |
-| `002_add_application_approval_status.sql` | Application approval workflow columns           |
-| `003_add_role_request_revoked_status.sql` | Role revocation status support                  |
-| `004_add_zitadel_sync_status.sql`         | Sync tracking between app DB and Zitadel        |
-| `005_add_application_requested_scope.sql` | Read/write scope for applications               |
+In deployed environments, migrations can also be applied through the operations endpoints
+(`POST /_ops/migrate`, `GET /_ops/migrate/status`).
 
 ## Useful Commands
 
@@ -193,4 +192,4 @@ You should see both `zitadel` and `litcal` databases listed.
 
 ---
 
-**Authentication & RBAC**: ← [[Zitadel RBAC Overview]] | [[Home]] | [[Zitadel Production Deployment]] →
+**Authentication & RBAC**: ← [[OpenFGA Fine-Grained Authorization]] | [[Home]] | [[Zitadel Production Deployment]] →

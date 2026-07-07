@@ -48,6 +48,8 @@ Help develop the Liturgical Calendar project.
 ### Authentication & RBAC
 
 - [[Zitadel RBAC Overview]] — Architecture, roles, protected routes, and key components
+- [[Calendar Governance Model]] — The ecclesial governance model: Holy See, Conferences of Bishops, dioceses
+- [[OpenFGA Fine-Grained Authorization]] — Relationship-based per-calendar permissions with OpenFGA
 - [[Zitadel Infrastructure Setup]] — Local development setup with Docker Compose
 - [[Zitadel Production Deployment]] — Step-by-step production deployment guide
 - [[Zitadel Production Security]] — Security configuration, rate limiting, HTTPS, cookies

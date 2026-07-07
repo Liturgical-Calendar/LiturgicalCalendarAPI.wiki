@@ -68,13 +68,16 @@ Same as for calendar editors — create an account and verify your email.
 From the **Request Access** page, select the `test_editor` role with a justification explaining your
 liturgical knowledge. An administrator will review your request.
 
-### Step 3: Request permission for specific test definitions
+### Step 3: Request permission for a test scope
 
-Once your role is approved, you can request permission to create or edit specific test definitions.
-From the **Permission Requests** page, submit a request with:
+Test permissions are granted per calendar scope, not per individual test: editor permission for a
+scope lets you create and edit any test that applies to that calendar. Once your role is approved,
+submit a request with:
 
-- **Object type** — `test_definition`
-- **Object ID** — the test name (e.g., `MaryMotherChurchTest`), or a broader scope if applicable
+- **Object type** — `national_calendar_test`, `diocesan_calendar_test`, or
+  `general_roman_calendar_test`
+- **Object ID** — the nation code (e.g., `NL`) or diocese ID (e.g., `rotter_nl`); for General Roman
+  Calendar tests the scope is simply `general_roman_calendar`
 - **Relation** — `editor`
 
 ### Step 4: Create or edit tests
@@ -105,6 +108,11 @@ The permission system has two layers:
 This means having the `calendar_editor` role alone is not sufficient — you must also have editor
 permission for the specific calendar you want to modify. This ensures that each calendar is maintained
 only by authorized individuals with the relevant liturgical expertise.
+
+The permission structure mirrors the Church's own governance of the liturgical calendar: the Holy
+See, Conferences of Bishops, and diocesan bishops each govern their own layer of calendar data. See
+[[Calendar Governance Model]] for the full picture, and [[OpenFGA Fine-Grained Authorization]] for
+the technical details.
 
 ---
 

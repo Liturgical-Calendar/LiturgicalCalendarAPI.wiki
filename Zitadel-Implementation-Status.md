@@ -19,14 +19,14 @@ This page tracks what has been implemented and what remains to be done for the Z
 - OIDC discovery document caching (1-hour TTL)
 - Factory method for environment-based instantiation
 
-### Role Request Workflow
+### Access Request Workflow
 
-- Users submit role requests via `POST /auth/role-requests`
-- Users view their requests via `GET /auth/role-requests`
-- Admins list pending requests via `GET /admin/role-requests`
-- Admins approve/reject via `POST /admin/role-requests/{id}/approve|reject`
-- Approval triggers role grant in Zitadel via Management API
-- Role revocation support (status: `revoked`)
+- Users submit unified access requests (role + resource permissions) via `POST /auth/access-requests`
+- Users view their requests via `GET /auth/access-requests`
+- Admins list pending requests via `GET /admin/access-requests`
+- Admins approve/reject/revoke via `POST /admin/access-requests/{id}/approve|reject|revoke`
+- Approval triggers the role grant in Zitadel and writes permission tuples to OpenFGA via the outbox
+- Role revocation cascades: all of the user's OpenFGA tuples are removed
 
 ### Application & API Key Management
 
@@ -49,9 +49,9 @@ This page tracks what has been implemented and what remains to be done for the Z
 
 ### Database & Repositories
 
-- PostgreSQL schema defined in `infrastructure/init-db.sql`
+- PostgreSQL schema managed via Doctrine migrations (`src/Migrations/`), bootstrap in `scripts/init-db.sql`
 - UUID primary keys via pgcrypto
-- Repositories: RoleRequest, Application, ApiKey, PermissionRequest, CalendarPermission, AuditLog
+- Repositories: AccessRequest, Application, ApiKey, Outbox, UserNotification, AuditLog
 - Audit logging of all administrative actions with IP and user agent
 
 ### Security
@@ -69,21 +69,27 @@ This page tracks what has been implemented and what remains to be done for the Z
 
 ### Calendar-Specific Permissions
 
-- Users submit permission requests via `POST /auth/permission-requests`
-- Users view their own requests via `GET /auth/permission-requests`
-- Admins manage permission requests via `/admin/permission-requests` (list, approve, reject, revoke)
+- Resource permissions are requested together with roles via the unified `/auth/access-requests` workflow
 - Admins manage OpenFGA tuples directly via `/admin/permissions` (list, grant, revoke, check)
-- Supported object types: `national_calendar`, `diocesan_calendar`, `wider_region`, `test_definition`
-- Supported relations: `admin`, `viewer`, `editor`, `deleter`
-- `PermissionRequestRepository` with full CRUD operations backed by `permission_requests` table
+- Supported object types: `national_calendar`, `diocesan_calendar`, `wider_region`,
+  `general_roman_calendar`, `national_calendar_test`, `diocesan_calendar_test`,
+  `general_roman_calendar_test`
+- Supported relations: `admin`, `editor`, `viewer` (superset chain: `admin` ⊇ `editor` ⊇ `viewer`)
+- `AccessRequestRepository` with full CRUD operations backed by the `access_requests` table
 
 ### OpenFGA Fine-Grained Authorization
 
+See [[OpenFGA Fine-Grained Authorization]] for full documentation.
+
 - `OpenFgaClient` service (`src/Services/OpenFgaClient.php`) for communicating with the OpenFGA API
-- `OpenFgaAuthorizationMiddleware` for fine-grained permission checks on `/data/*` and `/tests` routes
-- HTTP method to relation mapping (PUT/PATCH → `editor`, DELETE → `deleter`)
-- Path category to object type mapping (nation, diocese, widerregion, tests)
-- Authorization model defined in `infrastructure/openfga-model.json`
+- `OpenFgaAuthorizationMiddleware` for fine-grained permission checks on `/data/*`, `/tests`,
+  `/temporale`, `/decrees`, and `/missals` routes
+- HTTP method to relation mapping (PUT/DELETE → `admin`, PATCH → `editor`; test creation → `editor`)
+- Path category to object type mapping (nation, diocese, widerregion) and calendar-scoped test
+  resolution via `TestScopeResolver`
+- Wider-region governance inherited from member nations (`member_nation` tuple-to-userset)
+- Transactional outbox (`openfga_outbox`) with sync fast path, Redis Streams consumer, and cron backstop
+- Authorization model defined in `scripts/openfga-model.json`
 - Conditionally applied in the middleware pipeline when OpenFGA is configured
 - Admin role bypass (consistent with role-based authorization)
 
@@ -103,7 +109,7 @@ This page tracks what has been implemented and what remains to be done for the Z
 ### Infrastructure
 
 - Docker Compose setup (Zitadel, Login V2, OpenFGA, PostgreSQL, Adminer)
-- Database initialization script with RBAC and permission tables (`infrastructure/init-db.sql`)
+- Database initialization script with RBAC tables (`scripts/init-db.sql`)
 - OpenFGA model initialization script (`scripts/setup-openfga.sh`)
 - Production security documentation
 
