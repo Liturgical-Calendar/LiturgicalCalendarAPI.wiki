@@ -19,6 +19,7 @@
 - [[API Reference]]
 - [[API keys]]
 - [[Examples]]
+- [[Using lectionary readings with BibleGet]]
 - [OpenAPI Docs](https://litcal.johnromanodorazio.com/dist/)
 
 **For Contributors**

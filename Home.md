@@ -29,6 +29,7 @@ Integrate the Liturgical Calendar API into your applications.
 - [[API Reference]] — Routes, request parameters, and response structure
 - [[API keys]] — Register as a developer, create an application, and generate API keys
 - [[Examples]] — Standalone code examples for PHP, JavaScript, and FullCalendar
+- [[Using lectionary readings with BibleGet]] — Turning the `readings` citations into BibleGet API queries
 - [OpenAPI documentation](https://litcal.johnromanodorazio.com/dist/) — Interactive Swagger docs
 
 ## For Contributors
