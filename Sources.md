@@ -59,10 +59,15 @@ Each decree in [`decrees.json`](https://github.com/Liturgical-Calendar/Liturgica
 
 | Source | Used for |
 |--------|----------|
-| *Ordo lectionum Missae* (OLM), editio typica altera, 1981 | The reference for the English, Italian and Croatian readings |
+| *Ordo lectionum Missae* (OLM), editio typica altera, 1981 | The main reference, in Latin. The readings in every language start from it (see below) |
 | The printed CEI lectionaries: *Domenicale e festivo* A, B and C; *Feriale* (*Tempi forti*, *Tempo ordinario* odd and even years); *Per le celebrazioni dei santi* | Italy, and celebrations that the OLM does not have |
 | [USCCB daily readings](https://bible.usccb.org/) | United States |
 | [CEI daily readings](https://www.chiesacattolica.it/liturgia-del-giorno/) | Checking the Italian readings |
+
+The OLM is the Church's own list of readings for the Roman rite, and the lectionaries of each language are made from it. It is therefore first of all the source of the **Latin** readings, and the other languages follow from there:
+
+- **English, Italian and Croatian** have the OLM's citations, written the way each language writes them.
+- **French and Dutch** are meant to follow the OLM too, but so far only a small part is filled in. That part has not yet been corrected against the OLM: 328 of its 356 citations, not counting the psalms, agree with it.
 
 A bishops' conference may print other verses than the OLM. Those differences are kept apart from the language's own file: see [#1126](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/1126).
 
