@@ -85,7 +85,8 @@ The OLM covers the whole temporale and the saints in the calendar up to 1981. It
 |----------|-----------|--------|
 | English | Complete | Missing: St John Henry Newman |
 | Italian, Croatian | Complete | Missing: St Juan Diego and 10 of the 11 celebrations added by decree |
-| Latin, French, Dutch | Mostly empty | Partly filled, mostly January to early July |
+| Latin | Complete | Missing: the 22 celebrations from the 2002 and 2008 Missals and 9 of the 11 added by decree |
+| French, Dutch | Mostly empty ([being filled](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/pull/1147)) | Partly filled, mostly January to early July |
 | Spanish, German, Portuguese and others | No readings | No readings |
 
 - **National celebrations** have no readings yet in the United States, Canada and the Netherlands. The European feast of St Teresa Benedicta of the Cross has none either.
