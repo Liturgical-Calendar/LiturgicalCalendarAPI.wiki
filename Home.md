@@ -21,6 +21,7 @@ Display liturgical calendar data on your website using the official component li
 Contribute your liturgical expertise by editing calendar definitions or creating correctness tests.
 
 - [[Editing calendars and tests]] — How to become a calendar editor or test editor
+- [[Sources]] — The books, documents and websites behind the rules, celebrations and readings, and what is still missing
 
 ## For Developers
 

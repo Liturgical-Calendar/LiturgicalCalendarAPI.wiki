@@ -13,6 +13,7 @@
 **For Liturgists**
 
 - [[Editing calendars and tests]]
+- [[Sources]]
 
 **For Developers**
 

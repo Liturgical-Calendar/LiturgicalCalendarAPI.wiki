@@ -1,3 +1,5 @@
+For the books, documents and websites that this data comes from, see [[Sources]].
+
 Perhaps it is useful to document how the source data is generated, stored and processed for each single calendar, whether universal, national, diocesan, or for a wider region. The source data in JSON format resides in the [`jsondata/`](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/tree/development/jsondata) folder of the main API repository.
 
 The source of all local calendars is the **Universal Roman Calendar**. Therefore all processing for local calendars takes place in a cascading fashion, starting from the Universal Roman Calendar. There are two kinds of **JSON** resource files that reside within the `jsondata/` folder:
