@@ -66,8 +66,8 @@ Each decree in [`decrees.json`](https://github.com/Liturgical-Calendar/Liturgica
 
 The OLM is the Church's own list of readings for the Roman rite, and the lectionaries of each language are made from it. It is therefore first of all the source of the **Latin** readings, and the other languages follow from there:
 
-- **English, Italian and Croatian** have the OLM's citations, written the way each language writes them.
-- **French and Dutch** are meant to follow the OLM too, but so far only a small part is filled in. That part has not yet been corrected against the OLM: 328 of its 356 citations, not counting the psalms, agree with it.
+- **English, Italian, Croatian, French and Dutch** have the OLM's citations, written the way each language writes them.
+- The **French and Dutch** lectionaries themselves have not been compared yet, so differences between them and the OLM are not recorded.
 
 A bishops' conference may print other verses than the OLM. Those differences are kept apart from the language's own file: see [#1126](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/1126).
 
@@ -86,14 +86,13 @@ The OLM covers the whole temporale and the saints in the calendar up to 1981. It
 | English | Complete | Missing: St John Henry Newman |
 | Italian, Croatian | Complete | Missing: St Juan Diego and 10 of the 11 celebrations added by decree |
 | Latin | Complete | Missing: the 22 celebrations from the 2002 and 2008 Missals and 9 of the 11 added by decree |
-| French, Dutch | Mostly empty ([being filled](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/pull/1147)) | Partly filled, mostly January to early July |
+| French, Dutch | Complete | Missing: the 22 celebrations from the 2002 and 2008 Missals and 10 of the 11 added by decree |
 | Spanish, German, Portuguese and others | No readings | No readings |
 
 - **National celebrations** have no readings yet in the United States, Canada and the Netherlands. The European feast of St Teresa Benedicta of the Cross has none either.
 - **Diocesan celebrations** have readings only for the Diocese of Rome.
 - **The Ambrosian rite** has no lectionary data yet.
 - **The extended Vigil of Pentecost** is not fully represented ([#497](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/497)).
-- **Some Dutch citations** have Latin book names ([#1117](https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI/issues/1117)).
 
 # Helping with sources
 
