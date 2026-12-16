@@ -10,7 +10,8 @@ How the calendar is calculated: the dates of movable celebrations, their rank, a
 |--------|----------|
 | [*Mysterii Paschalis*](https://www.vatican.va/content/paul-vi/la/motu_proprio/documents/hf_p-vi_motu-proprio_19690214_mysterii-paschalis.html) (Paul VI, 14 February 1969), with the *Universal Norms on the Liturgical Year and the Calendar* | Seasons, ranks, the table of liturgical days, transfers |
 | *General Instruction of the Roman Missal*, with national adaptations | Rules that belong to the Mass, for example the US adaptation of no. 373 on the Day of Prayer for the Legal Protection of Unborn Children |
-| [*Notitiae*](https://www.cultodivino.va/it/rivista-notitiae.html), the Dicastery's review, and its *responsa ad dubia* | How particular coincidences are resolved |
+| The [website of the Dicastery for Divine Worship and the Discipline of the Sacraments](https://www.cultodivino.va/it/documenti.html) | Decrees, notes and *responsa ad dubia*, for example how coinciding celebrations are resolved |
+| [*Notitiae*](https://www.cultodivino.va/it/rivista-notitiae.html), the Dicastery's review, published in PDF format on the same website | Decrees printed in full, concessions to particular calendars, *responsa ad dubia* |
 
 Three texts printed in *Notitiae* govern how national, diocesan and religious calendars are drawn up:
 
@@ -29,7 +30,7 @@ The calendar-relevant acts in the 1965–2022 volumes are catalogued in [`docs/d
 | *Missale Romanum*, editio typica, 1970 | The base calendar of the saints |
 | *Missale Romanum*, editio typica tertia, 2002 | Celebrations added by that edition |
 | *Missale Romanum*, editio typica tertia emendata, 2008 | Celebrations added by that edition |
-| [Decrees of the Dicastery for Divine Worship](https://www.vatican.va/roman_curia/congregations/ccdds/index_it.htm) | Celebrations added or changed since, such as Mary, Mother of the Church (2018) or St John Henry Newman (2025) |
+| Decrees of the Dicastery for Divine Worship, on [its website](https://www.cultodivino.va/it/documenti/atti-del-dicastero.html), on [vatican.va](https://www.vatican.va/roman_curia/congregations/ccdds/index_it.htm) and in *Notitiae* | Celebrations added or changed since, such as Mary, Mother of the Church (2018) or St John Henry Newman (2025) |
 | *Martyrologium Romanum*, 2004 | Consulted for the names and titles of saints |
 
 The 1971 and 1975 editions of the *Missale Romanum* are also recognised, but have no separate data of their own.
