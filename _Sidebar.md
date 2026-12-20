@@ -28,6 +28,7 @@
 - [[Getting started]]
 - [[Source data]]
 - [[Translating]]
+- [[Locales and gettext]]
 
 _Testing_
 
