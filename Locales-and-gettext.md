@@ -44,19 +44,23 @@ ICU cannot format dates in Latin, so `LatinUtils` keeps Latin month names, weekd
 ordinals, and the date formatters and the ferial-name generator use them for Latin. These are tables of forms, not
 translations, and do not belong in a catalogue.
 
-### Hard-coded Latin still being moved
+### Hard-coded Latin moved to the catalogue
 
-Until December 2026 many labels branched on `LitLocale::isLatin()` and returned hard-coded Latin. They are moving to
-the catalogue in groups:
+Until December 2026 many labels branched on `LitLocale::isLatin()` and returned hard-coded Latin. They moved to the
+catalogue in groups, and where the old Latin and the Missale Romanum differed, the Missal's wording was adopted:
 
 | Group                                                                                      | Status       |
 |--------------------------------------------------------------------------------------------|--------------|
 | "From the Common of …" phrases                                                             | done (#1226) |
 | Grade, colour and season labels (`LitGrade`, `LitColor`, `LitSeason`)                      | done (#1229) |
-| The "vel" / "or" joins of colours and of Masses for various needs                          | planned      |
-| Single labels: "Die Domini", the Eternal High Priest, "et Doctor", "post Feria IV Cinerum" | planned      |
+| The "vel" / "or" joins of colours and of Masses for various needs                          | done (#1230) |
+| Single labels: "Die Domini", the Eternal High Priest, "et Doctor", "post Feria IV Cinerum" | done (#1230) |
+| Weekday frames of `/calendar` and `/temporale`, and the titles of Masses for various needs | done (#1230) |
 
-Code that still asks `LitLocale::isLatin()` for a label is one of these, not a pattern to copy.
+What still branches on Latin is the forms in `LatinUtils` (weekday names, ordinals, months) and the code that formats
+them. A new label that asks `LitLocale::isLatin()` is a mistake: add the string to the catalogue instead. Outside the
+catalogue remain the Ambrosian temporale's bilingual source names (they come from the Missal data, and wait on the 2026
+Latin edition), the Latin dates of `/easter`, and the country name in one Latin message, which ICU cannot give in Latin.
 
 ## Catalogues and Weblate
 
@@ -138,6 +142,8 @@ Only interface strings and the frames of output messages are translated in the o
   returns the English msgid.
 - `LatinLabelsCatalogueTest` and `LitCommonsPhrasesTest` fail if a grade, colour, season or Common lacks a Latin entry.
 - `TranslationTemplateTest` keeps the tests' own strings out of the template.
+- `FerialEventNameGeneratorConsistencyTest` checks that `/temporale` names every ferial day as the Latin golden masters
+  of `/calendar` do.
 - The golden masters in `phpunit_tests/fixtures/golden-master/` show the rendered labels per language. Regenerate them
   with `vendor/bin/phpunit --group golden-master-generate phpunit_tests/Handlers/CalendarGoldenMasterGenerateTest.php`
   after clearing `engineCache/`.
