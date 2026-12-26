@@ -14,6 +14,7 @@
 
 - [[Editing calendars and tests]]
 - [[Sources]]
+- [[Decrees and responsa]]
 
 **For Developers**
 
